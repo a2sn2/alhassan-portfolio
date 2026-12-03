@@ -44,18 +44,21 @@ For a mostly static, content-driven portfolio:
 
 ## 3. Automated Test Suites Specification
 
-### Suite 1: Critical User Journey & Navigation (`tests/e2e/portfolio.spec.ts`)
+### Suite 1: Critical User Journey & Navigation (`tests/e2e/portfolio.spec.ts` — 66 specs)
 - **TC-01: Page Load & Hero Presence:** Homepage loads with status 200, displays name, role headline, and primary call-to-action buttons.
-- **TC-02: Desktop Anchor Navigation:** Clicking `#about`, `#experience`, `#projects`, `#skills`, `#proof`, `#contact` smoothly scrolls to the target section with matching `id`.
+- **TC-02: Desktop Anchor Navigation:** Clicking section/route navigation and deep links resolves cleanly across all chapters.
 - **TC-03: Mobile Drawer Interaction:** On viewports ≤ 768px, hamburger menu button toggles drawer open/closed; clicking nav links closes the drawer; pressing `Escape` closes the drawer.
 - **TC-04: Keyboard & Skip Link:** Pressing `Tab` from initial page load focuses the skip link; pressing `Enter` moves focus directly to `#main-content`.
 - **TC-05: Outbound Links Security:** All external links (e.g. GitHub profile) contain `target="_blank"` and `rel="noopener noreferrer"`.
 
-### Suite 2: Multi-Viewport Overflow & Responsive Sanity
-- Emulates viewports: `1440x900`, `1280x800`, `768x1024`, `390x844`, `320x640`.
-- Evaluates `document.documentElement.scrollWidth <= window.innerWidth` across the entire document.
+### Suite 2: Post-Audit Accessibility & Regression (`tests/e2e/post-audit-accessibility.spec.ts` — 11 specs; 77 E2E specs total)
+- Command Palette focus trap & inert background, skip-to-main-content, mobile touch targets & Contrast (`P0-01`–`P0-04`), direct CV anchors, filter continuity across `<Link>` & browser `Back`, Clipboard/fallback email copy, keyboard `Enter`/`Space` language switcher, unified cross-locale experience role IDs & hash aliases, progressive `Reveal` jump-scroll/print visibility, localized contact labels, and structural CSP header enforcement (`P3-01`–`P3-06`).
 
-### Suite 3: Automated WCAG 2.1 AA Audit (`@axe-core/playwright`)
+### Suite 3: Cross-Browser & Multi-Viewport Compatibility (`tests/compatibility/iphone-webkit.spec.ts` — 27 test runs across 3 iPhone devices × 3 locales)
+- Emulates viewports across Chromium (`1440x900`, `1280x800`, `768x1024`, `390x844`, `320x640`) and real WebKit iPhone viewports (`iPhone SE`, `iPhone 13`, `iPhone 14 Pro Max`).
+- Evaluates `document.documentElement.scrollWidth <= window.innerWidth` across all canonical EN/AR/DE routes.
+
+### Suite 4: Automated WCAG 2.1 AA Audit (`@axe-core/playwright`)
 - Evaluates color contrast, heading hierarchy, aria attribute validity, button names, and image alt attributes.
 - Fails the build if any `serious` or `critical` violation is detected.
 

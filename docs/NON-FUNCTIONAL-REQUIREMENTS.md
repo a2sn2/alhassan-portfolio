@@ -15,7 +15,7 @@ The portfolio must deliver instant, zero-jank browsing experiences across all gl
 | **Largest Contentful Paint (LCP)** | `< 1.5s` on 4G | Chrome DevTools / Lighthouse | Instant hero display and font availability. |
 | **Interaction to Next Paint (INP)** | `< 100ms` | Chrome DevTools / Real User | Immediate response when clicking navigation/buttons. |
 | **First Contentful Paint (FCP)** | `< 1.0s` | Lighthouse | Near-instant edge HTML delivery. |
-| **Total Client JS Bundle** | `< 100 KB` (gzipped) | Next.js Build Analyzer | Minimizes memory overhead on low-end phones. |
+| **Total Client JS Bundle** | `< 185 KB` (gzipped, modern initial chunks) | Build chunk measurement (`/` = ~173.6 KB gzip modern; + ~38.6 KB legacy `noModule` polyfill skipped by evergreen browsers) | Reflects realistic Next.js 16 + React 19 runtime floor (~128 KB gzip) plus modular UI/telemetry (~45 KB gzip). |
 | **Static HTML Payload** | `< 40 KB` (initial page) | Next.js Build Output | Prerendered static HTML delivers instant text. |
 
 ---
@@ -24,7 +24,7 @@ The portfolio must deliver instant, zero-jank browsing experiences across all gl
 
 - **Semantic Hierarchy:** Single `<h1>` per page (Hero title). Strict hierarchical progression (`<h2>` for section headers, `<h3>` for cards/roles).
 - **Keyboard Navigation:** 100% of interactive controls reachable and operable via `Tab`, `Shift+Tab`, `Enter`, and `Space`.
-- **Focus Management:** Clear, high-contrast focus rings (`outline: 2px solid var(--accent-primary)`) on all focused elements; focus trapped when mobile drawer is open; focus restored on close.
+- **Focus Management:** Clear, high-contrast focus rings (`outline: 2px solid var(--color-focus)`) on all focused elements; focus trapped when mobile drawer is open; focus restored on close.
 - **Color Contrast:** All body text meets minimum contrast ratio of `4.5:1` against backgrounds; headings and large text meet `3.0:1`.
 - **Target Sizes:** Touch targets must be at least `44px × 44px` on touch screens.
 - **Screen Reader Support:** Accessible ARIA attributes (`aria-expanded`, `aria-label`, `aria-modal`) used only where native semantic HTML is insufficient.
@@ -53,11 +53,13 @@ The layout must render flawlessly without horizontal clipping, text truncation, 
 ## 4. Security Baseline
 
 - **Zero Credentials:** No secrets, API keys, or private tokens committed to Git or exposed in client bundles.
-- **HTTP Security Headers:**
+- **HTTP Security Headers (enforced in `next.config.ts`):**
+  - `Content-Security-Policy` (**structural hardening only** — omits `script-src` and `default-src` so static Next.js `○`/`●` RSC hydration scripts, pre-paint theme init, JSON-LD, and Vercel telemetry execute without dynamic SSR nonces or `'unsafe-inline'`; **not comprehensive XSS / script-execution protection**): `base-uri 'self'`; `frame-ancestors 'none'`; `object-src 'none'`; `form-action 'self'`; `img-src 'self' data: blob:`; `font-src 'self' data:`; `connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com`
   - `X-Content-Type-Options: nosniff`
   - `X-Frame-Options: DENY`
   - `Referrer-Policy: strict-origin-when-cross-origin`
   - `Permissions-Policy: camera=(), microphone=(), geolocation=()`
+  - `X-DNS-Prefetch-Control: on`
 - **External Links:** All external outbound links must enforce `rel="noopener noreferrer"` to prevent window opener tabnabbing.
 - **Dependency Hygiene:** Zero high/critical vulnerabilities via `npm audit` and automated Dependabot scans.
 

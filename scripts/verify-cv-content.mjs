@@ -1290,6 +1290,65 @@ async function run() {
     `All ungrounded phrases are strictly absent across all public German content files`
   );
 
+  // 19. Public CV Binary Sizes (MiB), SHA-256 Parity & Unified Experience Role IDs
+  console.log("\n▶ [19/19] Verifying Public CV PDF Binary Sizes, SHA-256 & Cross-Locale Experience IDs...");
+  const cvMetadataMod = loadTsModule("src/content/cv/cvMetadata.ts");
+  const journeysMod = loadTsModule("src/content/experienceJourneys.ts");
+  const canonicalCvAssets = Object.values(cvMetadataMod.CANONICAL_CV_ASSETS || {});
+  check(canonicalCvAssets.length === 6, `CANONICAL_CV_ASSETS defines all 6 PDF variants`);
+
+  const expectedSizeByFile = new Map();
+  for (const asset of canonicalCvAssets) {
+    const publicPdfPath = path.join(root, "public", "cv", asset.filename);
+    const exists = fs.existsSync(publicPdfPath);
+    check(exists, `Public CV PDF exists: public/cv/${asset.filename}`);
+    if (exists) {
+      const stat = fs.statSync(publicPdfPath);
+      const actualHash = crypto.createHash("sha256").update(fs.readFileSync(publicPdfPath)).digest("hex");
+      check(
+        stat.size === asset.bytes,
+        `CV byte size matches disk (${asset.filename}: ${stat.size} bytes)`
+      );
+      check(
+        actualHash === asset.sha256,
+        `CV SHA-256 matches canonical baseline (${asset.filename})`
+      );
+      expectedSizeByFile.set(asset.filename, cvMetadataMod.formatCvPdfSize(asset.bytes));
+    }
+  }
+
+  for (const [localeLabel, docsList] of [
+    ["EN", pubContactMod.contactContent?.cvDocuments || []],
+    ["AR", pubContactModAr.contactContentAr?.cvDocuments || []],
+    ["DE", presContactModDe.contactContentDe?.cvDocuments || []],
+  ]) {
+    check(docsList.length === 6, `${localeLabel} contactContent provides 6 CV document entries`);
+    const sizeMismatches = docsList.filter(
+      (doc) => doc.filesize !== expectedSizeByFile.get(doc.filename) || !String(doc.filesize).endsWith(" MiB")
+    );
+    check(
+      sizeMismatches.length === 0,
+      `${localeLabel} CV download sizes match verified MiB labels on disk`
+    );
+  }
+
+  const enRoleIds = pubRoles.map((r) => r.id);
+  const arRoleIds = pubRolesAr.map((r) => r.id);
+  const deRoleIds = (presExpModDe.experienceContentDe?.items || []).map((r) => r.id);
+  const idsAligned =
+    enRoleIds.length === 9 &&
+    arRoleIds.length === 9 &&
+    deRoleIds.length === 9 &&
+    enRoleIds.every((id, idx) => arRoleIds[idx] === id && deRoleIds[idx] === id);
+  check(idsAligned, `All 9 experience role IDs match identically across EN, AR, and DE`);
+
+  const legacyAliasCheck =
+    journeysMod.normalizeExperienceHash?.("water-sanitation-control-trainee") === "water-sanitation-corp" &&
+    journeysMod.normalizeExperienceHash?.("al-rahma-network-trainee") === "al-rahma-foundation" &&
+    journeysMod.normalizeExperienceHash?.("private-project-sales") === "private-healthcare-apparel" &&
+    journeysMod.normalizeExperienceHash?.("glory-schools-admin") === "glory-civilization-schools";
+  check(legacyAliasCheck, `Legacy cross-locale experience hash aliases resolve cleanly to unified role IDs`);
+
   // Final Summary
   console.log("\n============================================================");
   if (failures.length === 0) {

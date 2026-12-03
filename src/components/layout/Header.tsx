@@ -188,10 +188,10 @@ export function Header() {
     if (!isLangOpen || pendingLangFocusIndexRef.current === null) return;
     const targetIdx = pendingLangFocusIndexRef.current;
     pendingLangFocusIndexRef.current = null;
-    const timer = window.setTimeout(() => {
+    const rafId = window.requestAnimationFrame(() => {
       focusLangMenuItem(targetIdx);
-    }, 20);
-    return () => window.clearTimeout(timer);
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, [isLangOpen]);
 
   const handleLangTriggerKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
@@ -211,6 +211,10 @@ export function Header() {
         pendingLangFocusIndexRef.current = 2;
         setIsLangOpen(true);
       }
+    } else if ((e.key === "Enter" || e.key === " ") && !isLangOpen) {
+      e.preventDefault();
+      pendingLangFocusIndexRef.current = 0;
+      setIsLangOpen(true);
     }
   };
 

@@ -71,13 +71,13 @@ export default function GermanHomePage() {
   );
   const asaasRole = experienceContentDe.items.find((i) => i.id === "asaas-ai-qa");
   const foundationRole = experienceContentDe.items.find(
-    (i) => i.id === "water-sanitation-trainee"
+    (i) => i.id === "water-sanitation-corp"
   );
 
   return (
     <div className={styles.homeWrapper}>
       {/* 1. Hero with Verified Identity & Positioning */}
-      <HeroSection content={identityContentDe} />
+      <HeroSection content={identityContentDe} locale="de" />
 
       {/* 2. Featured Projects Preview */}
       <section className={styles.previewSection} aria-labelledby="heading-featured-work">

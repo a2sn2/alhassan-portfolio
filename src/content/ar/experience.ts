@@ -109,7 +109,7 @@ export const experienceContentAr: ExperienceContent = {
       ],
     },
     {
-      id: "water-sanitation-control-trainee",
+      id: "water-sanitation-corp",
       company: "المؤسسة المحلية للمياه والصرف الصحي",
       role: "متدرب مهندس تحكّم",
       period: "2024(08–12)",
@@ -129,7 +129,7 @@ export const experienceContentAr: ExperienceContent = {
       ],
     },
     {
-      id: "al-rahma-network-trainee",
+      id: "al-rahma-foundation",
       company: "مؤسسة الرحمة",
       role: "متدرب مهندس شبكات",
       period: "2023(01–12)",
@@ -149,7 +149,7 @@ export const experienceContentAr: ExperienceContent = {
       ],
     },
     {
-      id: "private-project-sales",
+      id: "private-healthcare-apparel",
       company: "مشروع خاص (قطاع الصحة والملابس)",
       role: "مبيعات",
       period: "2020 - 2022",
@@ -169,7 +169,7 @@ export const experienceContentAr: ExperienceContent = {
       ],
     },
     {
-      id: "glory-schools-admin-trainee",
+      id: "glory-civilization-schools",
       company: "مدارس مجد الحضارة",
       role: "متدرب مساعد إداري",
       period: "2019(01–12)",

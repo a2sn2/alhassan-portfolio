@@ -12,12 +12,13 @@
 Local Feature Branch (feat/*, fix/*, chore/*)
        │
        ▼ (push to GitHub)
-GitHub Actions CI Pipeline (.github/workflows/ci.yml)
+GitHub Actions CI Pipeline (.github/workflows/ci.yml on Node 22 LTS)
   ├── 1. Clean install (`npm ci`)
   ├── 2. Lint check (`npm run lint`)
-  ├── 3. Type check (`npx tsc --noEmit`)
-  ├── 4. Static build (`npm run build`)
-  └── 5. E2E & Accessibility tests (`playwright test`)
+  ├── 3. Type check (`npm run typecheck`)
+  ├── 4. Deterministic gates (`verify:cv-content`, `verify:evidence`, `verify:release-docs`)
+  ├── 5. Static build (`npm run build`)
+  └── 6. E2E & Accessibility tests (`npm run test:e2e`, plus `iphone-webkit.yml` on pull requests)
        │
        ▼ (create Pull Request)
 Vercel Automated Preview Deployment
@@ -52,9 +53,8 @@ Immediately after production deployment, or when validating release parity:
    npm run verify:production
    ```
    **When to run it:**
-   - **After Production Deployment:** Confirms that the latest build deployed cleanly to edge nodes.
-   - **After Routing Changes:** Validates all 7 canonical routes and project slugs return HTTP 200 without breakage.
-   - **After Navigation/Interaction Changes:** Validates accessible project filters, desktop tabs, mobile accordions, mobile drawers, command palettes, and theme toggling.
-   - **Before Closing a Release:** Validates zero horizontal overflow across 28 route-viewport matrix combinations and confirms all 6 public CV downloads return HTTP 200.
+   - **After Production Deployment:** Confirms that all 69 public indexable routes across EN, AR, and DE (18 core routes + 51 project detail pages) return HTTP 200 without breakage.
+   - **After Navigation/Interaction Changes:** Validates accessible project filters, desktop tabs, mobile accordions, mobile drawers, command palettes, language switching, and theme toggling.
+   - **Before Closing a Release:** Validates zero horizontal overflow across 96 route-viewport matrix combinations (24 representative routes × 4 viewports) and confirms all 6 public CV downloads return HTTP 200.
 2. Verify browser DevTools console shows zero runtime errors or unhandled rejections.
 3. Verify `/robots.txt` and `/sitemap.xml` return valid XML/text responses.
