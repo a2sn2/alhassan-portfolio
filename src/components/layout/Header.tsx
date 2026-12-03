@@ -188,10 +188,10 @@ export function Header() {
     if (!isLangOpen || pendingLangFocusIndexRef.current === null) return;
     const targetIdx = pendingLangFocusIndexRef.current;
     pendingLangFocusIndexRef.current = null;
-    const timer = window.setTimeout(() => {
+    const rafId = window.requestAnimationFrame(() => {
       focusLangMenuItem(targetIdx);
-    }, 20);
-    return () => window.clearTimeout(timer);
+    });
+    return () => window.cancelAnimationFrame(rafId);
   }, [isLangOpen]);
 
   const handleLangTriggerKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {

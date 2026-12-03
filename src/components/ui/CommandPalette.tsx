@@ -350,11 +350,7 @@ export function CommandPalette() {
       if (restoreFocusOnClose) {
         const target = previousFocusRef.current;
         if (target && target.isConnected) {
-          requestAnimationFrame(() => {
-            if (target.isConnected) {
-              target.focus();
-            }
-          });
+          target.focus();
         }
       }
       return;
