@@ -211,6 +211,10 @@ export function Header() {
         pendingLangFocusIndexRef.current = 2;
         setIsLangOpen(true);
       }
+    } else if ((e.key === "Enter" || e.key === " ") && !isLangOpen) {
+      e.preventDefault();
+      pendingLangFocusIndexRef.current = 0;
+      setIsLangOpen(true);
     }
   };
 

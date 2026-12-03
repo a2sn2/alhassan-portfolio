@@ -1,4 +1,5 @@
 import { ContactContent } from "@/contracts";
+import { buildCvDocumentEntry } from "@/content/cv/cvMetadata";
 
 export const contactContentAr: ContactContent = {
   kicker: "التواصل المباشر والوصول",
@@ -47,54 +48,12 @@ export const contactContentAr: ContactContent = {
     },
   ],
   cvDocuments: [
-    {
-      label: "السيرة الذاتية بالعربية (النسخة العادية)",
-      language: "Arabic",
-      format: "Standard",
-      href: "/cv/ALHassan_Baligh_ALShami_CV_Arabic_Standard.pdf",
-      filename: "ALHassan_Baligh_ALShami_CV_Arabic_Standard.pdf",
-      filesize: "7.5 MB",
-    },
-    {
-      label: "السيرة الذاتية بالعربية (نسخة ATS)",
-      language: "Arabic",
-      format: "ATS",
-      href: "/cv/ALHassan_Baligh_ALShami_CV_Arabic_ATS.pdf",
-      filename: "ALHassan_Baligh_ALShami_CV_Arabic_ATS.pdf",
-      filesize: "2.5 MB",
-    },
-    {
-      label: "السيرة الذاتية بالإنجليزية (النسخة العادية)",
-      language: "English",
-      format: "Standard",
-      href: "/cv/ALHassan_Baligh_ALShami_CV_English_Standard.pdf",
-      filename: "ALHassan_Baligh_ALShami_CV_English_Standard.pdf",
-      filesize: "8.3 MB",
-    },
-    {
-      label: "السيرة الذاتية بالإنجليزية (نسخة ATS)",
-      language: "English",
-      format: "ATS",
-      href: "/cv/ALHassan_Baligh_ALShami_CV_English_ATS.pdf",
-      filename: "ALHassan_Baligh_ALShami_CV_English_ATS.pdf",
-      filesize: "3.2 MB",
-    },
-    {
-      label: "السيرة الذاتية بالألمانية (النسخة العادية)",
-      language: "German",
-      format: "Standard",
-      href: "/cv/ALHassan_Baligh_ALShami_CV_German_Standard.pdf",
-      filename: "ALHassan_Baligh_ALShami_CV_German_Standard.pdf",
-      filesize: "8.5 MB",
-    },
-    {
-      label: "السيرة الذاتية بالألمانية (نسخة ATS)",
-      language: "German",
-      format: "ATS",
-      href: "/cv/ALHassan_Baligh_ALShami_CV_German_ATS.pdf",
-      filename: "ALHassan_Baligh_ALShami_CV_German_ATS.pdf",
-      filesize: "3.2 MB",
-    },
+    buildCvDocumentEntry("ar-standard", "السيرة الذاتية بالعربية (النسخة العادية)"),
+    buildCvDocumentEntry("ar-ats", "السيرة الذاتية بالعربية (نسخة ATS)"),
+    buildCvDocumentEntry("en-standard", "السيرة الذاتية بالإنجليزية (النسخة العادية)"),
+    buildCvDocumentEntry("en-ats", "السيرة الذاتية بالإنجليزية (نسخة ATS)"),
+    buildCvDocumentEntry("de-standard", "السيرة الذاتية بالألمانية (النسخة العادية)"),
+    buildCvDocumentEntry("de-ats", "السيرة الذاتية بالألمانية (نسخة ATS)"),
   ],
   referencesNote:
     "المراجع الأكاديمية والمهنية الرسمية من القيادات الجامعية والمشرفين الهندسيين والإداريين متاحة عند الطلب.",

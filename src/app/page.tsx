@@ -75,7 +75,7 @@ export default function HomePage() {
   return (
     <div className={styles.homeWrapper}>
       {/* 1. Hero with Verified Identity & Positioning */}
-      <HeroSection content={identityContent} />
+      <HeroSection content={identityContent} locale="en" />
 
       {/* 2. Featured Projects Preview */}
       <section className={styles.previewSection} aria-labelledby="heading-featured-work">

@@ -8,7 +8,7 @@
 ## 2. Project Identification
 - **Project Name:** `alhassan-portfolio`
 - **Owner / Author:** ALHassan Baligh ALShami
-- **Local Workspace:** `D:\Projects\alhassan-portfolio`
+- **Local Workspace:** `C:\Users\alhassanalshami\Projects\alhassan-portfolio`
 - **Source Repository:** `https://github.com/a2sn2/alhassan-portfolio`
 - **Production URL:** `https://www.engalhassanalshami.com`
 - **Production Branch:** `main`
@@ -23,7 +23,7 @@ $$\text{Contract} \longrightarrow \text{Evidence} \longrightarrow \text{Reuse} \
 ### Fundamental Directives
 1. **Zero Hallucination Policy:** Every professional fact, title, role, company name, date, link, and outcome must originate strictly from verified CV data. Where content is pending, clean missing-data structural placeholders are maintained.
 2. **Clean Separation of Concerns:** Content facts, design tokens, presentation components, and layout assembly must remain isolated. Future content edits should never require modifying UI layout code.
-3. **Restraint & Typographic Craft:** Avoid generic AI portfolio tropes (excessive card grids, gratuitous neon glow, cheesy floating orbs). Rely on intentional typography (Geist), modular whitespace, and tonal contrast.
+3. **Restraint & Typographic Craft:** Avoid generic AI portfolio tropes (excessive card grids, gratuitous neon glow, cheesy floating orbs). Rely on intentional typography (`Inter`, `Geist Mono`, and `Noto Sans Arabic`), modular whitespace, and tonal contrast.
 4. **Universal Accessibility & Responsive Resilience:** Target WCAG 2.1 AA compliance across all viewports (from 320px mobile to 1440px+ ultra-wide desktop).
 5. **No Technology Without Justification:** No backend, database, authentication, or external animation libraries will be introduced without an evidence-backed requirement.
 

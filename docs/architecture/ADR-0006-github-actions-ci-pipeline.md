@@ -10,14 +10,15 @@
 To prevent defective code from reaching production, every pull request and push must be verified automatically. However, for a solo developer, heavy multi-stage pipelines or policies requiring secondary human approval create unnecessary friction and stall velocity.
 
 ## Decision
-Implement a streamlined GitHub Actions workflow (`.github/workflows/ci.yml`) that executes:
+Implement streamlined GitHub Actions workflows (`.github/workflows/ci.yml` and `.github/workflows/iphone-webkit.yml`) pinned to Node 22 LTS that execute:
 1. `npm ci` (clean dependency installation)
-2. `npm run lint` (ESLint verification)
-3. `npx tsc --noEmit` (TypeScript strict typecheck)
-4. `npm run build` (Next.js production static compilation)
-5. `npx playwright test` (E2E and accessibility test suite)
+2. `npm run verify:cv-content`, `npm run verify:evidence`, and `npm run verify:release-docs`
+3. `npm run lint` (ESLint verification)
+4. `npm run typecheck` (TypeScript strict typecheck)
+5. `npm run build` (Next.js production static compilation)
+6. `npx playwright test` (Chromium E2E + Axe accessibility suite, plus `iphone-webkit.yml` on PRs to `main`)
 
-Configure solo-developer-friendly branch protection on `main`: require CI checks to pass before merging, prevent force pushes, and prevent accidental branch deletion, without requiring an external reviewer approval.
+Configure solo-developer branch governance via GitHub rulesets on `main`: require PRs and `"Lint, Typecheck, Build & E2E Tests"` status check before merging, prevent force pushes, and prevent accidental branch deletion (`main-protection` ruleset).
 
 ## Options Considered
 1. **GitHub Actions with Comprehensive Single Job Pipeline (Selected):** Fast feedback (under 2 minutes), minimal concurrency consumption, zero external dependencies.

@@ -60,50 +60,58 @@ This architecture applies **Clean Architecture Principles** tailored specificall
 3. `src/components/ui` knows **nothing** about portfolio content or sections.
 4. `src/components/sections` receive typed data via props adhering to `src/contracts`. They do **not** import content directly.
 5. `src/app/page.tsx` acts as the composition root, importing canonical content and injecting it into sections.
-6. Client Components are used only where browser state is unavoidable (`Header.tsx` for mobile drawer toggle, Escape listener, and body scroll lock).
+6. Client Components are used only where browser state, focus management, or progressive observer behavior is unavoidable (`Header.tsx`, `CommandPalette.tsx`, `ExperienceExplorer.tsx`, `ProjectExplorer.tsx`, `BackToProjectsLink.tsx`, `CopyEmailButton.tsx`, `HeroPortraitStage.tsx`, and `Reveal.tsx`); page shells, `HeroSection`, and `Brandmark` remain pure Server Components.
 
 ---
 
 ## 3. Directory Layout & Responsibilities
 
 ```
-d:/Projects/alhassan-portfolio/
+alhassan-portfolio/
 ├── .github/                      # CI/CD workflows, issue/PR templates, dependabot
-│   └── workflows/ci.yml          # Automated lint, typecheck, build, test pipeline
+│   └── workflows/ci.yml          # Automated lint, typecheck, verify gates, build, E2E pipeline
 ├── docs/                         # Canonical documentation suite
 │   ├── architecture/             # Architectural specs and ADRs
+│   ├── content/                  # Content source matrix and CV parity rules
+│   ├── evidence/                 # Project & credential provenance hub
 │   ├── quality/                  # Test strategy, release gates, definition of done
-│   ├── operations/               # Local dev, deployment, and rollback runbooks
+│   ├── operations/               # Local dev, deployment, site management, rollback runbooks
 │   ├── standards/                # Universal execution playbook
+│   ├── REPOSITORY-ASSET-MANIFEST.md
 │   ├── CONTENT-EDITING-GUIDE.md  # Step-by-step verified content editing manual
 │   └── DESIGN-EXTENSION-GUIDE.md # Token extension & motion guide
 ├── public/                       # Static public assets
+│   ├── cv/                       # 6 official PDF CV variants (EN, AR, DE × Standard/ATS)
 │   └── images/                   # Structured media folders
-│       ├── profile/              # Headshots and avatar assets
-│       ├── projects/             # Verified project screenshots
-│       ├── companies/            # Company and client logos
-│       └── certificates/         # Verified certification badges
+│       ├── og-preview.png        # Social Open Graph preview image
+│       └── profile/              # Headshots and portrait assets
 ├── src/
-│   ├── app/                      # Next.js App Router root
-│   │   ├── layout.tsx            # Global HTML shell, fonts, JSON-LD, metadata
-│   │   ├── page.tsx              # Composition root (assembles sections)
+│   ├── app/                      # Next.js App Router root (EN default, /ar RTL, /de)
+│   │   ├── layout.tsx            # Global HTML shell, fonts, theme bootstrap, Vercel telemetry
+│   │   ├── page.tsx              # English homepage composition shell
 │   │   ├── robots.ts             # Programmatic robots.txt route
-│   │   ├── sitemap.ts            # Programmatic sitemap.xml route
+│   │   ├── sitemap.ts            # Programmatic sitemap.xml route (69 indexable URLs)
 │   │   └── globals.css           # Global reset and layout utilities
 │   ├── components/
-│   │   ├── layout/               # Header, Footer, navigation shells
-│   │   ├── sections/             # Pure presentational section components
-│   │   └── ui/                   # Reusable UI primitives (Button, SectionHeader, etc)
-│   ├── content/                  # Single Source of Truth for verified portfolio facts
+│   │   ├── capabilities/         # Interactive capabilities filter matrix
+│   │   ├── experience/           # Responsive timeline / accordion explorer
+│   │   ├── layout/               # Header, Footer, navigation & locale menus
+│   │   ├── media/                # Portrait presentation & media stages
+│   │   ├── projects/             # Filterable case-study explorer & back navigation
+│   │   ├── sections/             # Server presentational sections (HeroSection, etc.)
+│   │   └── ui/                   # Reusable UI primitives (CommandPalette, Reveal, etc.)
+│   ├── content/                  # Single Source of Truth (EN default + ar/ + de/ + cv/)
+│   │   ├── cv/                   # Immutable canonical CV model + verified MiB sizes
 │   │   ├── identity.ts           # Name, title, headline, location
 │   │   ├── navigation.ts         # Navigation items and destinations
-│   │   ├── about.ts              # Bio narrative, pillars, core values
+│   │   ├── about.ts              # Bio narrative, pillars, Twintech education
 │   │   ├── experience.ts         # Career roles, dates, bullets, technologies
-│   │   ├── projects.ts           # Featured work, links, highlights, tags
+│   │   ├── experienceJourneys.ts # Grouped multi-stage journey paths & hash aliases
+│   │   ├── projects.ts           # 17 case studies, links, highlights, tags
 │   │   ├── skills.ts             # Technical skills grouped by competency
-│   │   ├── proof.ts              # Testimonials, metrics, verifiable artifacts
-│   │   ├── contact.ts            # Email, response time, booking availability
-│   │   ├── social.ts             # Verified external profiles (GitHub, etc)
+│   │   ├── proof.ts              # Metrics and verifiable artifacts
+│   │   ├── contact.ts            # Email, channels, and 6 CV download entries
+│   │   ├── social.ts             # Verified external profiles (GitHub, LinkedIn, etc.)
 │   │   └── siteMetadata.ts       # Canonical URLs, OG data, SEO constants
 │   ├── contracts/                # Strict TypeScript interfaces defining the data model
 │   │   ├── identity.ts
@@ -119,9 +127,10 @@ d:/Projects/alhassan-portfolio/
 │   └── styles/                   # Design system tokens and styling foundations
 │       ├── tokens.css            # CSS custom properties (color, space, typography)
 │       └── reset.css             # Modern CSS reset and accessibility rules
+├── scripts/                      # Deterministic CV, evidence, release-doc, production, & visual gates
 ├── tests/                        # Automated testing suite
 │   └── e2e/                      # Playwright E2E and Axe accessibility tests
-├── next.config.ts                # Next.js compiler settings and security headers
+├── next.config.ts                # Next.js compiler settings, CSP, and HTTP security headers
 └── tsconfig.json                 # TypeScript strict configuration
 ```
 
@@ -130,8 +139,8 @@ d:/Projects/alhassan-portfolio/
 ## 4. State Management & Hydration Architecture
 
 - **Zero Global State Libraries:** For a static presentation portfolio, Redux, Zustand, or Jotai are unwarranted overhead.
-- **Local Interactivity:** Browser state is isolated to local React hooks (`useState`, `useEffect`) inside Client Components.
-- **SSR/SSG Purity:** The entire page HTML is prerendered statically at build time (`output: "export"` capable, though deployed seamlessly on Vercel's Edge Network).
+- **Local Interactivity:** Browser state is isolated to local React hooks (`useState`, `useEffect`, `useSyncExternalStore`) and session/URL filter parameters inside Client Components.
+- **Static Prerendering & Image Optimization:** All portfolio pages prerender statically at build time via Next.js App Router (`○` / `●`) and deploy on Vercel's Edge Network with `sharp`-backed Next.js image optimization.
 
 ---
 

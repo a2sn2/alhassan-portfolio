@@ -58,6 +58,7 @@ The portfolio platform is designed as an ultra-high performance, statically gene
 
 ### 6. Firewall & Security
 - **Security Headers:** Enforced via `next.config.ts`:
+  - `Content-Security-Policy` (**structural hardening only** — intentionally omits `script-src` and `default-src` to preserve static SSG prerendering without dynamic middleware nonces or `'unsafe-inline'`; **not comprehensive script-execution / XSS mitigation**): `base-uri 'self'`; `frame-ancestors 'none'`; `object-src 'none'`; `form-action 'self'`; `img-src 'self' data: blob:`; `font-src 'self' data:`; `connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com`
   - `X-Content-Type-Options: nosniff`
   - `X-Frame-Options: DENY`
   - `Referrer-Policy: strict-origin-when-cross-origin`

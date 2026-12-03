@@ -17,10 +17,10 @@ src/content/
 | **Navigation** | `src/content/navigation.ts` | Top-level routes (`/`, `/about`, `/experience`, `/projects`, `/capabilities`, `/contact`), chapter indices, descriptions |
 | **About** | `src/content/about.ts` | Narrative paragraphs, Twintech education & graduation thesis, verified languages, working principles |
 | **Experience** | `src/content/experience.ts` | Chronological work journey: role, company, period, location, descriptions, deliverables, technologies |
-| **Projects** | `src/content/projects.ts` | 16 verified project case studies: slug, title, category, problem, solution, technologies, architecture, result |
-| **Skills** | `src/content/skills.ts` | Technical competency groups (Programming, Data, Systems, Automation, Quality) |
-| **Credentials** | `src/content/credentials.ts` | 26 certifications & courses, 5 verified community memberships, certificates repo link |
-| **Contact** | `src/content/contact.ts` | Direct channels (Email, LinkedIn, GitHub, Instagram), 6 official CV downloads |
+| **Projects** | `src/content/projects.ts` (`ar/projects.ts`, `de/projects.ts`) | 17 portfolio project case studies (16 CV entries + FoundationKit): slug, title, category, problem, solution, technologies, architecture, result |
+| **Skills** | `src/content/skills.ts` (`ar/skills.ts`, `de/skills.ts`) | Technical competency groups (Programming, Data, Systems, Automation, Quality) |
+| **Credentials** | `src/content/credentials.ts` (`ar/`, `de/`) | 26 certifications & courses, 5 verified community memberships, certificates repo link |
+| **Contact & CV Metadata** | `src/content/contact.ts` (`ar/`, `de/`, `cv/cvMetadata.ts`) | Direct channels (Email, LinkedIn, GitHub, Instagram), 6 official CV downloads built with verified binary `MiB` sizes |
 | **Social** | `src/content/social.ts` | External profiles & usernames |
 | **Site Metadata** | `src/content/siteMetadata.ts` | Production URL, title template, canonical description, keywords for SEO |
 
@@ -114,7 +114,8 @@ Add an item to the `certifications` array:
   issuer: "Institution / Organization",
   year: "2026",
   category: "AI & Data", // "AI & Data" | "Engineering & Hardware" | "Systems & Networks" | "Professional & Management" | "Foundation"
-  status: "Completed", // "Completed" | "Ongoing" | "In Progress"
+  // Omit status unless explicitly ongoing in source documentation ("Ongoing" | "In Progress")
+  status: "Ongoing",
 }
 ```
 
@@ -135,18 +136,8 @@ Add an item to the `memberships` array:
 ---
 
 ### Updating Official CV Downloads
-1. Place the new PDF into `public/cv/` with standard naming (e.g. `ALHassan_Baligh_ALShami_CV_English_Standard.pdf`).
-2. Update the document entry in `src/content/contact.ts`:
-```typescript
-{
-  label: "English Curriculum Vitae (Standard)",
-  language: "English",
-  format: "Standard",
-  href: "/cv/ALHassan_Baligh_ALShami_CV_English_Standard.pdf",
-  filename: "ALHassan_Baligh_ALShami_CV_English_Standard.pdf",
-  filesize: "8.3 MB",
-}
-```
+1. Place the new PDF into `public/cv/` with standard naming (e.g. `ALHassan_Baligh_ALShami_CV_English_Standard.pdf`) and update its verified byte size and SHA-256 baseline in `src/content/cv/cvMetadata.ts` and `docs/REPOSITORY-ASSET-MANIFEST.md`.
+2. Reference `buildCvDocumentEntry(...)` in `src/content/contact.ts`, `src/content/ar/contact.ts`, and `src/content/de/contact.ts` so `filesize` (`MiB`, formatted via `1 MiB = 1,048,576 B`) stays synchronized with disk bytes and passes `npm run verify:cv-content`.
 
 ---
 
