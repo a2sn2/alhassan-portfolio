@@ -162,9 +162,9 @@ export default function GermanContactPage() {
                 <div className={styles.cvGroupHeader}>
                   <span className={styles.cvGroupTitle}>
                     <span aria-hidden="true">🇬🇧</span>
-                    <span>English Curriculum Vitae</span>
+                    <span>Englischer Lebenslauf (English)</span>
                   </span>
-                  <span className={styles.cvGroupBadge}>2 Ausgaben</span>
+                  <span className={styles.cvGroupBadge}>2 Versionen verfügbar</span>
                 </div>
                 <div className={styles.cvVariantsList}>
                   {contactContentDe.cvDocuments
@@ -172,15 +172,15 @@ export default function GermanContactPage() {
                     .map((doc) => {
                       const isStandard = doc.format === "Standard";
                       const title = isStandard
-                        ? "Standard Curriculum Vitae (PDF)"
-                        : "ATS-Optimized Curriculum Vitae (PDF)";
+                        ? "Englischer Standard-Lebenslauf (PDF)"
+                        : "Englischer ATS-Lebenslauf (PDF)";
                       return (
                         <a
                           key={doc.filename}
                           href={doc.href}
                           download={doc.filename}
                           className={styles.cvVariantItem}
-                          aria-label={`Download English ${doc.format} CV (${doc.filesize} PDF)`}
+                          aria-label={`Englischen ${doc.format}-Lebenslauf herunterladen (${doc.filesize} PDF)`}
                         >
                           <div className={styles.cvVariantInfo}>
                             <span className={styles.cvVariantTitle}>{title}</span>
@@ -206,9 +206,11 @@ export default function GermanContactPage() {
                 <div className={styles.cvGroupHeader}>
                   <span className={styles.cvGroupTitle}>
                     <span aria-hidden="true">🇾🇪</span>
-                    <span>السيرة الذاتية باللغة العربية (Arabisch)</span>
+                    <span>
+                      Arabischer Lebenslauf (<span lang="ar" dir="rtl">العربية</span>)
+                    </span>
                   </span>
-                  <span className={styles.cvGroupBadge}>2 Versionen</span>
+                  <span className={styles.cvGroupBadge}>2 Versionen verfügbar</span>
                 </div>
                 <div className={styles.cvVariantsList}>
                   {contactContentDe.cvDocuments
@@ -216,15 +218,15 @@ export default function GermanContactPage() {
                     .map((doc) => {
                       const isStandard = doc.format === "Standard";
                       const title = isStandard
-                        ? "السيرة الذاتية القياسية (PDF)"
-                        : "سيرة ذاتية متوافقة مع ATS (PDF)";
+                        ? "Arabischer Standard-Lebenslauf (PDF)"
+                        : "Arabischer ATS-Lebenslauf (PDF)";
                       return (
                         <a
                           key={doc.filename}
                           href={doc.href}
                           download={doc.filename}
                           className={styles.cvVariantItem}
-                          aria-label={`Download Arabic ${doc.format} CV (${doc.filesize} PDF)`}
+                          aria-label={`Arabischen ${doc.format}-Lebenslauf herunterladen (${doc.filesize} PDF)`}
                         >
                           <div className={styles.cvVariantInfo}>
                             <span className={styles.cvVariantTitle}>{title}</span>

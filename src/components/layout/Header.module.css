@@ -220,7 +220,7 @@
   pointer-events: none;
   transform: translateY(-4px);
   transition: opacity var(--duration-fast) var(--ease-standard),
-              visibility var(--duration-fast) var(--ease-standard),
+              visibility 0s linear var(--duration-fast),
               transform var(--duration-fast) var(--ease-standard);
 }
 
@@ -234,6 +234,9 @@
   visibility: visible;
   pointer-events: auto;
   transform: translateY(0);
+  transition: opacity var(--duration-fast) var(--ease-standard),
+              visibility 0s linear 0s,
+              transform var(--duration-fast) var(--ease-standard);
 }
 
 .langOption {

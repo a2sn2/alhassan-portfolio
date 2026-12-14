@@ -159,6 +159,12 @@ export const experienceJourneys: ExperienceJourney[] = [jaibExperienceJourney];
 
 export const EXPERIENCE_HASH_ALIASES: Record<string, string> = {
   "ahd-financial-support-trainee": "ahd-financial-cs-trainee",
+  "water-sanitation-control-trainee": "water-sanitation-corp",
+  "water-sanitation-trainee": "water-sanitation-corp",
+  "al-rahma-network-trainee": "al-rahma-foundation",
+  "private-project-sales": "private-healthcare-apparel",
+  "glory-schools-admin-trainee": "glory-civilization-schools",
+  "glory-schools-admin": "glory-civilization-schools",
 };
 
 export function normalizeExperienceHash(hash: string): string {

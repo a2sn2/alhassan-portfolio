@@ -45,7 +45,7 @@ Each major capability is classified below:
 7. **Production SEO & Web Standards (Playbook §415):**  
    - Next.js App Router metadata API, OpenGraph protocols, Schema.org JSON-LD structured data (`Person`, `WebSite`), `robots.ts`, and `sitemap.ts`.
 8. **Security Baseline (Playbook §416):**  
-   - Safe HTTP response headers (X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy).
+   - Safe HTTP response headers (`Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-DNS-Prefetch-Control`).
    - Zero committed secrets, least-privilege CI workflow permissions, safe external link attributes (`rel="noopener noreferrer"`).
 9. **Solo-Developer Branch & Release Governance (Playbook §223, §225):**  
    - Feature branches (`chore/*`, `feat/*`, `fix/*`), PR template, Vercel preview environments, zero force pushes to `main`.
@@ -57,8 +57,8 @@ Each major capability is classified below:
    - *Status:* Deferred. If a contact form submission, reCAPTCHA verification, or dynamic newsletter subscription is added in the future, a dedicated Next.js Route Handler (`src/app/api/contact/route.ts`) will be implemented. Currently not required.
 2. **Headless CMS Integration:**  
    - *Status:* Deferred. If content updates require a non-technical GUI or external editorial workflow, content can be pulled from a headless CMS (e.g. Sanity/Contentful). Currently, typed static files in `src/content/` provide superior type safety, zero operational cost, and immediate version control.
-3. **Analytics Integration:**  
-   - *Status:* Ready for optional enablement. Vercel Web Analytics and Speed Insights can be activated with a single package import when production traffic warrants it.
+3. **Analytics Integration (Implemented & Active):**
+   - *Status:* Active via `@vercel/analytics` and `@vercel/speed-insights` in `src/app/layout.tsx` (privacy-first first-party Core Web Vitals and traffic telemetry without custom PII events or third-party ad pixels).
 
 ---
 

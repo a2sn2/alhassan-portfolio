@@ -2,7 +2,7 @@
 
 [![CI Pipeline](https://github.com/a2sn2/alhassan-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/a2sn2/alhassan-portfolio/actions/workflows/ci.yml)
 [![Vercel Deployment](https://img.shields.io/badge/Vercel-Production-black?logo=vercel)](https://www.engalhassanalshami.com)
-[![Next.js 16](https://img.shields.io/badge/Next.js-16.3.5-black?logo=next.js)](https://nextjs.org/)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16.4.6-black?logo=next.js)](https://nextjs.org/)
 [![TypeScript Strict](https://img.shields.io/badge/TypeScript-5.x_Strict-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![WCAG 2.1 AA](https://img.shields.io/badge/Accessibility-WCAG_2.1_AA-green)](docs/quality/TEST-STRATEGY.md)
 [![Locales: EN | AR | DE](https://img.shields.io/badge/Locales-EN%20%7C%20AR%20%7C%20DE-blueviolet)](src/content/)
@@ -65,20 +65,20 @@ This repository is governed by the **Universal Software Project Execution Playbo
 git clone https://github.com/a2sn2/alhassan-portfolio.git
 cd alhassan-portfolio
 
-# 2. Clean install dependencies
+# 2. Clean install dependencies (Node 22 LTS pinned via .nvmrc)
 npm ci
 
-# 3. Start local development server
+# 3. Start local development server (loopback 127.0.0.1:3000; use dev:lan for 0.0.0.0)
 npm run dev
 
 # 4. Run automated verification suite
 npm run lint                 # ESLint code style
 npm run typecheck            # TypeScript strict checks
-npm run build                # Next.js static prerender (69 public/indexable portfolio routes + framework/internal routes; 74 static output routes generated)
-npm run verify:cv-content    # Deterministic CV source parity audit across English, Arabic & German
+npm run build                # Next.js static prerender (69 public/indexable portfolio routes + framework/internal routes; 76 static output routes generated)
+npm run verify:cv-content    # Deterministic CV source parity, MiB sizes & SHA-256 audit across English, Arabic & German
 npm run verify:evidence      # Deterministic project and credential evidence verification
 npm run verify:release-docs  # Deterministic release documentation and metric baseline verification
-npx playwright test          # E2E (64/64 tests) and WCAG 2.1 AA accessibility suite
+npx playwright test          # Chromium E2E (77/77 tests) + WCAG 2.1 AA accessibility suite (plus 27 iPhone WebKit compatibility runs via playwright.webkit.config.ts)
 npm run verify:production    # Trilingual production route, responsive overflow (24 representative routes × 4 viewports = 96 combinations), SEO & sitemap verification (69 public routes)
 npm run verify:visual-parity # Pixel-level Local vs Production visual diff audit (24 routes x 5 viewports x 2 themes + 15 interactive states = 255 pairs)
 ```

@@ -295,4 +295,165 @@ test.describe("Post-Audit Accessibility & UX Acceptance", () => {
     await expect(langTrigger).toHaveAttribute("aria-expanded", "false");
     await expect(langTrigger).toBeFocused();
   });
+
+  test("P3-01: CopyEmailButton copies email and falls back cleanly when Clipboard API rejects", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: {
+          writeText: () => Promise.reject(new DOMException("Blocked", "NotAllowedError")),
+        },
+      });
+    });
+
+    const locales = [
+      { route: "/contact", feedback: "Copied to Clipboard" },
+      { route: "/ar/contact", feedback: "تم النسخ إلى الحافظة" },
+      { route: "/de/contact", feedback: "In die Zwischenablage kopiert" },
+    ];
+
+    for (const item of locales) {
+      await page.goto(item.route);
+      await page.waitForLoadState("networkidle");
+      const copyBtn = page.locator('button[class*="copyBtn"]').first();
+      await expect(copyBtn).toBeVisible();
+      await copyBtn.click();
+      await expect(copyBtn).toContainText(item.feedback);
+    }
+  });
+
+  test("P3-02: Desktop language switcher opens on Enter and Space with full keyboard focus lifecycle", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+
+    const langTrigger = page.locator('header button[aria-haspopup="menu"]');
+    await langTrigger.focus();
+    await page.keyboard.press("Enter");
+    await expect(langTrigger).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator('#desktop-lang-menu [role="menuitem"]').first()).toBeFocused();
+
+    await page.keyboard.press("End");
+    await expect(page.locator('#desktop-lang-menu [role="menuitem"]').last()).toBeFocused();
+    await page.keyboard.press("Home");
+    await expect(page.locator('#desktop-lang-menu [role="menuitem"]').first()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(langTrigger).toHaveAttribute("aria-expanded", "false");
+    await expect(langTrigger).toBeFocused();
+
+    await page.keyboard.press(" ");
+    await expect(langTrigger).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator('#desktop-lang-menu [role="menuitem"]').first()).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(langTrigger).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("P3-03: Project Explorer category filter survives browser Back navigation after case-study view", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/projects");
+    await page.waitForLoadState("networkidle");
+
+    const roboticsFilter = page.locator('button[aria-pressed]', { hasText: /Systems & Robotics/i });
+    await roboticsFilter.click();
+    await expect(page).toHaveURL(/\/projects\?category=Systems/);
+
+    await page.locator('a[href="/projects/robocam-controller"]').first().click();
+    await page.waitForURL(/\/projects\/robocam-controller$/);
+
+    await page.goBack();
+    await page.waitForURL(/\/projects\?category=Systems/);
+    await expect(roboticsFilter).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("P3-04: Unified Experience role IDs and legacy hash aliases activate across EN, AR, and DE", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    const cases = [
+      { route: "/experience#water-sanitation-control-trainee", expectedId: "water-sanitation-corp" },
+      { route: "/ar/experience#al-rahma-network-trainee", expectedId: "al-rahma-foundation" },
+      { route: "/de/experience#glory-schools-admin", expectedId: "glory-civilization-schools" },
+    ];
+
+    for (const c of cases) {
+      await page.goto(c.route);
+      await page.waitForLoadState("networkidle");
+      await expect(page.locator(`#tab-${c.expectedId}`)).toHaveAttribute("aria-selected", "true");
+      await expect(page).toHaveURL(new RegExp(`#${c.expectedId}$`));
+    }
+  });
+
+  test("P3-05: Progressive Reveal never strands sections invisible after fast jump-scroll or print emulation", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect
+      .poll(async () => {
+        return await page.evaluate(() => {
+          const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-revealed]"));
+          return nodes.every((n) => getComputedStyle(n).opacity === "1");
+        });
+      })
+      .toBe(true);
+
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    await page.emulateMedia({ media: "print" });
+    const printAllVisible = await page.evaluate(() => {
+      const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-revealed]"));
+      return nodes.length > 0 && nodes.every((n) => getComputedStyle(n).opacity === "1");
+    });
+    expect(printAllVisible).toBe(true);
+    await page.emulateMedia({ media: null });
+  });
+
+  test("P3-06: Localized DE/AR contact labels, MiB CV sizes, and structural CSP header hold cleanly", async ({
+    page,
+  }) => {
+    const homeResponse = await page.goto("/");
+    const csp = homeResponse?.headers()["content-security-policy"] || "";
+    expect(csp).toContain("base-uri 'self'");
+    expect(csp).toContain("frame-ancestors 'none'");
+    expect(csp).toContain("object-src 'none'");
+    expect(csp).toContain("form-action 'self'");
+    expect(csp).not.toContain("'unsafe-inline'");
+    expect(csp).not.toContain("'unsafe-eval'");
+
+    await page.goto("/contact");
+    await page.waitForLoadState("networkidle");
+    const enText = await page.locator("#main-content").innerText();
+    for (const size of ["8.3 MiB", "3.2 MiB", "8.5 MiB", "7.5 MiB", "2.4 MiB"]) {
+      expect(enText).toContain(size);
+    }
+
+    await page.goto("/de/contact");
+    await page.waitForLoadState("networkidle");
+    const deText = await page.locator("#main-content").innerText();
+    expect(deText).toContain("Englischer Lebenslauf (English)");
+    expect(deText).toContain("Arabischer Lebenslauf");
+    expect(deText).toContain("Englischer Standard-Lebenslauf (PDF)");
+    expect(deText).not.toContain("2 Ausgaben");
+    expect(deText).not.toContain("Standard Curriculum Vitae");
+
+    await page.goto("/ar/contact");
+    await page.waitForLoadState("networkidle");
+    const arCvAriaLabels = await page
+      .locator('#cv-downloads a[download]')
+      .evaluateAll((els) => els.map((e) => e.getAttribute("aria-label") || ""));
+    expect(arCvAriaLabels).toHaveLength(6);
+    for (const label of arCvAriaLabels) {
+      expect(label).toContain("تحميل السيرة الذاتية");
+    }
+  });
 });

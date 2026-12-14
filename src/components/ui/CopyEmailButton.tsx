@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import styles from "./CopyEmailButton.module.css";
 import { cn } from "@/utils/cn";
 
@@ -9,6 +9,25 @@ interface CopyEmailButtonProps {
   className?: string;
   variant?: "default" | "compact";
   locale?: "en" | "ar" | "de";
+}
+
+function copyViaTextareaFallback(value: string): boolean {
+  const textArea = document.createElement("textarea");
+  textArea.value = value;
+  textArea.setAttribute("readonly", "");
+  textArea.style.position = "fixed";
+  textArea.style.left = "-9999px";
+  textArea.style.top = "0";
+  textArea.style.opacity = "0";
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+  textArea.setSelectionRange(0, value.length);
+  try {
+    return document.execCommand("copy");
+  } finally {
+    textArea.remove();
+  }
 }
 
 export function CopyEmailButton({
@@ -20,26 +39,45 @@ export function CopyEmailButton({
   const isAr = locale === "ar";
   const isDe = locale === "de";
   const [copied, setCopied] = useState(false);
+  const resetTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+      }
+    };
+  }, []);
 
   const handleCopy = async () => {
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
+    let didCopy = false;
+
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      try {
         await navigator.clipboard.writeText(email);
-      } else {
-        const textArea = document.createElement("textarea");
-        textArea.value = email;
-        textArea.style.position = "fixed";
-        textArea.style.left = "-9999px";
-        document.body.appendChild(textArea);
-        textArea.focus();
-        textArea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textArea);
+        didCopy = true;
+      } catch {
+        // Fallback when clipboard permission is denied or restricted
       }
+    }
+
+    if (!didCopy) {
+      try {
+        didCopy = copyViaTextareaFallback(email);
+      } catch {
+        didCopy = false;
+      }
+    }
+
+    if (didCopy) {
       setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      // Gracefully handle any permission error
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+      }
+      resetTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        resetTimerRef.current = null;
+      }, 2500);
     }
   };
 

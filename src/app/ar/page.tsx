@@ -71,13 +71,13 @@ export default function ArabicHomePage() {
   );
   const asaasRole = experienceContentAr.items.find((i) => i.id === "asaas-ai-qa");
   const foundationRole = experienceContentAr.items.find(
-    (i) => i.id === "water-sanitation-control-trainee"
+    (i) => i.id === "water-sanitation-corp"
   );
 
   return (
     <div className={styles.homeWrapper}>
       {/* 1. Hero with Verified Identity & Positioning */}
-      <HeroSection content={identityContentAr} />
+      <HeroSection content={identityContentAr} locale="ar" />
 
       {/* 2. Featured Projects Preview */}
       <section className={styles.previewSection} aria-labelledby="heading-featured-work">

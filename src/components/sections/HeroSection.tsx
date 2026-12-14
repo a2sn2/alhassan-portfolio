@@ -1,8 +1,5 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import styles from "./Sections.module.css";
 import { Container } from "@/components/ui/Container";
 import { Badge } from "@/components/ui/Badge";
@@ -13,13 +10,19 @@ import { Reveal } from "@/components/ui/Reveal";
 
 interface HeroSectionProps {
   content: Identity;
+  locale?: SupportedLocale;
 }
 
-export function HeroSection({ content }: HeroSectionProps) {
-  const pathname = usePathname();
-  const isGerman = pathname === "/de" || pathname?.startsWith("/de/");
-  const isArabic = pathname === "/ar" || pathname?.startsWith("/ar/");
-  const currentLocale: SupportedLocale = isGerman ? "de" : isArabic ? "ar" : "en";
+export function HeroSection({ content, locale }: HeroSectionProps) {
+  const currentLocale: SupportedLocale =
+    locale ??
+    (content.fullName === "الحسن بليغ الشامي"
+      ? "ar"
+      : content.role === "Softwareentwickler"
+      ? "de"
+      : "en");
+  const isGerman = currentLocale === "de";
+  const isArabic = currentLocale === "ar";
 
   const sectionAriaLabel = isGerman ? "Einleitung" : isArabic ? "مقدمة" : "Introduction";
   const primaryHref = isGerman ? "/de/projects" : isArabic ? "/ar/projects" : "/projects";

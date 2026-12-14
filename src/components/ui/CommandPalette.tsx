@@ -187,20 +187,29 @@ export function CommandPalette() {
           : `/projects/${proj.slug}`,
       }));
 
-    const docItems: PaletteItem[] = docSource.map((doc) => ({
-      id: `doc-${doc.language}-${doc.format}`,
-      category: categoryDocs,
-      title: isGerman
-        ? `Lebenslauf (${doc.format}) — ${doc.language}`
-        : isArabic
-        ? `السيرة الذاتية (${doc.format}) — ${doc.language}`
-        : `CV (${doc.format} PDF) — ${doc.language}`,
-      description: `${doc.label} (${doc.filesize || "PDF"})`,
-      keywords: `cv resume lebenslauf السيرة ${doc.format} ${doc.language} ${doc.filename} pdf ats standard`,
-      meta: `${doc.format} PDF`,
-      actionKind: "external",
-      href: doc.href,
-    }));
+    const docLanguageLabels: Record<string, string> = isGerman
+      ? { English: "Englisch", Arabic: "Arabisch", German: "Deutsch" }
+      : isArabic
+      ? { English: "الإنجليزية", Arabic: "العربية", German: "الألمانية" }
+      : { English: "English", Arabic: "Arabic", German: "German" };
+
+    const docItems: PaletteItem[] = docSource.map((doc) => {
+      const localizedLang = docLanguageLabels[doc.language] ?? doc.language;
+      return {
+        id: `doc-${doc.language}-${doc.format}`,
+        category: categoryDocs,
+        title: isGerman
+          ? `Lebenslauf (${doc.format}) — ${localizedLang}`
+          : isArabic
+          ? `السيرة الذاتية (${doc.format}) — ${localizedLang}`
+          : `CV (${doc.format} PDF) — ${localizedLang}`,
+        description: `${doc.label} (${doc.filesize || "PDF"})`,
+        keywords: `cv resume lebenslauf السيرة ${doc.format} ${doc.language} ${localizedLang} ${doc.filename} pdf ats standard`,
+        meta: `${doc.format} PDF`,
+        actionKind: "external",
+        href: doc.href,
+      };
+    });
 
     const actionItems: PaletteItem[] = [
       {
@@ -341,11 +350,7 @@ export function CommandPalette() {
       if (restoreFocusOnClose) {
         const target = previousFocusRef.current;
         if (target && target.isConnected) {
-          requestAnimationFrame(() => {
-            if (target.isConnected) {
-              target.focus();
-            }
-          });
+          target.focus();
         }
       }
       return;

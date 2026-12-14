@@ -6,7 +6,7 @@ This runbook guides engineers through running, modifying, testing, and debugging
 
 ## 1. Prerequisites
 
-- **Node.js:** `v20.x` or `v22.x` (LTS recommended).
+- **Node.js:** `v22.x` LTS (pinned in `.nvmrc`; `package.json` `engines` enforces `>=20.9.0 <25.0.0`).
 - **Package Manager:** `npm` (bundled with Node.js).
 - **Operating System:** Windows, macOS, or Linux.
 
@@ -27,11 +27,12 @@ npm ci
 
 ## 3. Development Server
 
-Start the local Next.js development server with Turbopack:
+Start the local Next.js development server with Turbopack bound strictly to loopback (`127.0.0.1`):
 ```bash
 npm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser. Fast Refresh updates the interface instantly upon file changes.
+For intentional mobile device previewing on a trusted local network (`0.0.0.0`), run `npm run dev:lan`.
 
 ---
 
@@ -44,13 +45,19 @@ Before pushing any commits, execute the verification suite:
 npm run lint
 
 # 2. Strict TypeScript Verification
-npx tsc --noEmit
+npm run typecheck
 
-# 3. Production Static Build Test
+# 3. Canonical Content, Evidence & Release Docs Parity
+npm run verify:cv-content
+npm run verify:evidence
+npm run verify:release-docs
+
+# 4. Production Static Build Test
 npm run build
 
-# 4. End-to-End and Accessibility Tests
-npx playwright test
+# 5. End-to-End and Accessibility Tests (Chromium & iPhone WebKit)
+npm run test:e2e
+npx playwright test --config=playwright.webkit.config.ts
 ```
 
 ---

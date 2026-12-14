@@ -10,16 +10,16 @@ All visual styling is driven by CSS custom properties declared in `src/styles/to
 
 ### Token Categories:
 
-| Category | Token Prefix | Purpose | Example |
+| Category | Token Prefix / Names | Purpose | Example |
 | :--- | :--- | :--- | :--- |
-| **Color Palette** | `--bg-*`, `--text-*`, `--accent-*`, `--border-*` | High-contrast dark theme palette | `var(--accent-primary)` |
-| **Typography Scale**| `--font-size-*`, `--line-height-*`, `--font-weight-*` | Harmonic fluid scale using clamp | `var(--font-size-2xl)` |
-| **Spacing System** | `--space-*` | 4px-based geometric progression | `var(--space-md)` (16px) |
-| **Border Radii** | `--radius-*` | Consistent curvature for pills, cards, inputs | `var(--radius-lg)` (12px) |
-| **Shadows & Elevation** | `--shadow-*` | Ambient dark-mode elevation | `var(--shadow-card)` |
-| **Layout & Breakpoints** | `--container-*`, `--header-height` | Responsive max-widths and shells | `var(--container-max)` |
-| **Transitions & Motion** | `--transition-*` | Predictable cubic-bezier timing curves | `var(--transition-base)` |
-| **Z-Index Scale** | `--z-*` | Predictable stacking order | `var(--z-header)` (100) |
+| **Color Palette** | `--color-canvas`, `--color-surface-*`, `--color-text-*`, `--color-brand*`, `--color-border*`, `--color-focus` | Light (Direction B+) & Dark (`html[data-theme="dark"]`) semantic palette | `var(--color-brand)` |
+| **Typography Scale** | `--text-*`, `--leading-*`, `--weight-*`, `--font-sans`, `--font-mono` | Harmonic fluid `clamp()` scale and font stacks | `var(--text-2xl)` |
+| **Spacing System** | `--space-1` .. `--space-20`, `--section-padding-y`, `--section-gap` | 4px-based modular spacing scale | `var(--space-4)` (`16px`) |
+| **Border Radii** | `--radius-xs` .. `--radius-full` | Soft geometric curvature for controls, cards, and dialogs | `var(--radius-lg)` (`18px`) |
+| **Shadows & Elevation** | `--shadow-subtle`, `--shadow-card`, `--shadow-elevated` | Theme-aware tonal depth layers | `var(--shadow-card)` |
+| **Layout & Containers** | `--container-max-width`, `--container-prose-width`, `--container-gutter` | Responsive max-widths and fluid horizontal gutters | `var(--container-max-width)` |
+| **Transitions & Motion** | `--ease-standard`, `--ease-out`, `--duration-fast`, `--duration-base`, `--duration-slow` | Predictable cubic-bezier curves and timing tokens | `var(--duration-base)` (`220ms`) |
+| **Z-Index Scale** | `--z-base`, `--z-sticky`, `--z-header`, `--z-overlay`, `--z-modal`, `--z-skip-link` | Predictable stacking hierarchy | `var(--z-header)` (`50`) |
 
 ---
 

@@ -1,9 +1,14 @@
 .reveal {
-  opacity: 0;
-  transform: translateY(12px);
+  opacity: 1;
+  transform: translateY(0);
   transition: opacity 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
               transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
   will-change: opacity, transform;
+}
+
+.pending {
+  opacity: 0;
+  transform: translateY(12px);
 }
 
 .visible {
@@ -15,8 +20,9 @@
   transform: none !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
+@media (prefers-reduced-motion: reduce), print, (scripting: none) {
+  .reveal,
+  .pending {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

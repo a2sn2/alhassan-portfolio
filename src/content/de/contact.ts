@@ -1,4 +1,5 @@
 import { ContactContent } from "@/contracts";
+import { buildCvDocumentEntry } from "@/content/cv/cvMetadata";
 
 export const contactContentDe: ContactContent = {
   kicker: "Direkter Kontakt & Unterlagen",
@@ -47,54 +48,12 @@ export const contactContentDe: ContactContent = {
     },
   ],
   cvDocuments: [
-    {
-      label: "Lebenslauf Deutsch (Standardversion)",
-      language: "German",
-      format: "Standard",
-      href: "/cv/ALHassan_Baligh_ALShami_CV_German_Standard.pdf",
-      filename: "ALHassan_Baligh_ALShami_CV_German_Standard.pdf",
-      filesize: "8.5 MB",
-    },
-    {
-      label: "Lebenslauf Deutsch (ATS-Version)",
-      language: "German",
-      format: "ATS",
-      href: "/cv/ALHassan_Baligh_ALShami_CV_German_ATS.pdf",
-      filename: "ALHassan_Baligh_ALShami_CV_German_ATS.pdf",
-      filesize: "3.2 MB",
-    },
-    {
-      label: "English Curriculum Vitae (Standard)",
-      language: "English",
-      format: "Standard",
-      href: "/cv/ALHassan_Baligh_ALShami_CV_English_Standard.pdf",
-      filename: "ALHassan_Baligh_ALShami_CV_English_Standard.pdf",
-      filesize: "8.3 MB",
-    },
-    {
-      label: "English Curriculum Vitae (ATS-Optimized)",
-      language: "English",
-      format: "ATS",
-      href: "/cv/ALHassan_Baligh_ALShami_CV_English_ATS.pdf",
-      filename: "ALHassan_Baligh_ALShami_CV_English_ATS.pdf",
-      filesize: "3.2 MB",
-    },
-    {
-      label: "السيرة الذاتية بالعربية (النسخة العادية)",
-      language: "Arabic",
-      format: "Standard",
-      href: "/cv/ALHassan_Baligh_ALShami_CV_Arabic_Standard.pdf",
-      filename: "ALHassan_Baligh_ALShami_CV_Arabic_Standard.pdf",
-      filesize: "7.5 MB",
-    },
-    {
-      label: "السيرة الذاتية بالعربية (نسخة ATS)",
-      language: "Arabic",
-      format: "ATS",
-      href: "/cv/ALHassan_Baligh_ALShami_CV_Arabic_ATS.pdf",
-      filename: "ALHassan_Baligh_ALShami_CV_Arabic_ATS.pdf",
-      filesize: "2.5 MB",
-    },
+    buildCvDocumentEntry("de-standard", "Lebenslauf Deutsch (Standardversion)"),
+    buildCvDocumentEntry("de-ats", "Lebenslauf Deutsch (ATS-Version)"),
+    buildCvDocumentEntry("en-standard", "Englischer Lebenslauf (English Curriculum Vitae — Standard)"),
+    buildCvDocumentEntry("en-ats", "Englischer Lebenslauf (English Curriculum Vitae — ATS)"),
+    buildCvDocumentEntry("ar-standard", "Arabischer Lebenslauf (السيرة الذاتية بالعربية — Standard)"),
+    buildCvDocumentEntry("ar-ats", "Arabischer Lebenslauf (السيرة الذاتية بالعربية — ATS)"),
   ],
   referencesNote:
     "Akademische und berufliche Referenzen sind auf Anfrage verfügbar.",

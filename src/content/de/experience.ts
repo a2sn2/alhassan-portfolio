@@ -112,7 +112,7 @@ export const experienceContentDe: ExperienceContent = {
       isCurrent: false,
     },
     {
-      id: "water-sanitation-trainee",
+      id: "water-sanitation-corp",
       company: "Water & Sanitation Local Corporation",
       role: "Praktikant als Steuerungsingenieur",
       period: "Aug. – Dez. 2024",
@@ -133,7 +133,7 @@ export const experienceContentDe: ExperienceContent = {
       isCurrent: false,
     },
     {
-      id: "al-rahma-network-trainee",
+      id: "al-rahma-foundation",
       company: "Al-Rahma Foundation",
       role: "Praktikant als Netzwerkingenieur",
       period: "Jan. – Dez. 2023",
@@ -154,7 +154,7 @@ export const experienceContentDe: ExperienceContent = {
       isCurrent: false,
     },
     {
-      id: "private-project-sales",
+      id: "private-healthcare-apparel",
       company: "Privates Projekt (Gesundheitswesen & Bekleidung)",
       role: "Vertrieb",
       period: "2020 – 2022",
@@ -175,7 +175,7 @@ export const experienceContentDe: ExperienceContent = {
       isCurrent: false,
     },
     {
-      id: "glory-schools-admin",
+      id: "glory-civilization-schools",
       company: "Glory of Civilization Schools",
       role: "Praktikant als Verwaltungsassistent",
       period: "Jan. – Dez. 2019",

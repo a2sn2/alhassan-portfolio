@@ -187,7 +187,7 @@ export default function ArabicContactPage() {
                           href={doc.href}
                           download={doc.filename}
                           className={styles.cvVariantItem}
-                          aria-label={`Download English ${doc.format} CV (${doc.filesize} PDF)`}
+                          aria-label={`تحميل السيرة الذاتية بالإنجليزية (${doc.format}، ${doc.filesize} PDF)`}
                         >
                           <div className={styles.cvVariantInfo}>
                             <span className={styles.cvVariantTitle}>
@@ -235,7 +235,7 @@ export default function ArabicContactPage() {
                           href={doc.href}
                           download={doc.filename}
                           className={styles.cvVariantItem}
-                          aria-label={`Download German ${doc.format} CV (${doc.filesize} PDF)`}
+                          aria-label={`تحميل السيرة الذاتية بالألمانية (${doc.format}، ${doc.filesize} PDF)`}
                         >
                           <div className={styles.cvVariantInfo}>
                             <span className={styles.cvVariantTitle}>
