@@ -9,6 +9,8 @@
 
 import * as fs from "fs";
 import * as path from "path";
+import { execFileSync } from "node:child_process";
+import { createRequire } from "node:module";
 
 const ROOT_DIR = process.cwd();
 const failures = [];
@@ -33,6 +35,17 @@ function exists(relPath) {
 }
 
 function countPlaywrightTests(dirRel) {
+  if (dirRel === "tests/e2e") {
+    // Discovery expands locale-parameterized tests without launching a browser.
+    const require = createRequire(import.meta.url);
+    const listing = JSON.parse(execFileSync(process.execPath, [
+      require.resolve("@playwright/test/cli"), "test", "--list", "--reporter=json",
+      "--config=playwright.config.ts",
+    ], { cwd: ROOT_DIR, env: { ...process.env, CI: "true" }, encoding: "utf8", maxBuffer: 20 * 1024 * 1024 }));
+    const countSuite = (suite) => (suite.specs || []).reduce((count, spec) => count + spec.tests.length, 0)
+      + (suite.suites || []).reduce((count, child) => count + countSuite(child), 0);
+    return listing.suites.reduce((count, suite) => count + countSuite(suite), 0);
+  }
   const dir = path.join(ROOT_DIR, dirRel);
   if (!fs.existsSync(dir)) return 0;
   let total = 0;

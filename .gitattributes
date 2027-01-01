@@ -1,0 +1,2 @@
+# Preserve reviewed logo bytes and their provenance checksums on every platform.
+public/brands/* -text

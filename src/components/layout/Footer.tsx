@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "./Footer.module.css";
 import { Container } from "@/components/ui/Container";
-import { identityContent, navigationContent, socialLinks } from "@/content";
+import { identityContent, navigationContent } from "@/content";
+import { SocialBrandLinks } from "@/components/brands/BrandLinks";
 import { identityContentAr, navigationContentAr } from "@/content/ar";
 import { identityContentDe, navigationContentDe } from "@/content/de";
 
@@ -25,8 +26,7 @@ export function Footer() {
     : navigationContent;
 
   const currentYear = new Date().getFullYear();
-  const github = socialLinks.find((s) => s.platform === "GitHub");
-  const linkedin = socialLinks.find((s) => s.platform === "LinkedIn");
+  const locale = isGerman ? "de" : isArabic ? "ar" : "en";
 
   const contactHref = isGerman ? "/de/contact" : isArabic ? "/ar/contact" : "/contact";
   const downloadCvLabel = isGerman
@@ -65,26 +65,7 @@ export function Footer() {
             </nav>
 
             <div className={styles.links}>
-              {github && (
-                <a
-                  href={github.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.link}
-                >
-                  GitHub
-                </a>
-              )}
-              {linkedin && (
-                <a
-                  href={linkedin.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.link}
-                >
-                  LinkedIn
-                </a>
-              )}
+              <SocialBrandLinks locale={locale} />
               <Link href={`${contactHref}#cv-downloads`} className={styles.link}>
                 {downloadCvLabel}
               </Link>

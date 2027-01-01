@@ -6,6 +6,8 @@ import { projectEvidenceMap } from "@/content/evidence";
 import { FlagshipBlueprint } from "./FlagshipBlueprint";
 import { BackToProjectsLink } from "./BackToProjectsLink";
 import { BidiText } from "@/components/ui/BidiText";
+import { BrandLinks } from "@/components/brands/BrandLinks";
+import { technologyBrandIds } from "@/utils/brands";
 
 interface ProjectCaseStudyProps {
   project: ProjectItem;
@@ -460,6 +462,7 @@ export function ProjectCaseStudy({ project, locale = "en" }: ProjectCaseStudyPro
                     </bdi>
                   ))}
                 </div>
+                <BrandLinks ids={technologyBrandIds(project.technologies)} locale={locale} compact />
               </section>
             )}
 
@@ -599,6 +602,7 @@ export function ProjectCaseStudy({ project, locale = "en" }: ProjectCaseStudyPro
                   </bdi>
                 ))}
               </div>
+              <BrandLinks ids={technologyBrandIds(project.technologies)} locale={locale} compact />
             </section>
           )}
 

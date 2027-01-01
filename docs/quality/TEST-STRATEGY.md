@@ -51,14 +51,18 @@ For a mostly static, content-driven portfolio:
 - **TC-04: Keyboard & Skip Link:** Pressing `Tab` from initial page load focuses the skip link; pressing `Enter` moves focus directly to `#main-content`.
 - **TC-05: Outbound Links Security:** All external links (e.g. GitHub profile) contain `target="_blank"` and `rel="noopener noreferrer"`.
 
-### Suite 2: Post-Audit Accessibility & Regression (`tests/e2e/post-audit-accessibility.spec.ts` — 11 specs; 77 E2E specs total)
+### Suite 2: Post-Audit Accessibility & Regression (`tests/e2e/post-audit-accessibility.spec.ts` — 11 specs)
 - Command Palette focus trap & inert background, skip-to-main-content, mobile touch targets & Contrast (`P0-01`–`P0-04`), direct CV anchors, filter continuity across `<Link>` & browser `Back`, Clipboard/fallback email copy, keyboard `Enter`/`Space` language switcher, unified cross-locale experience role IDs & hash aliases, progressive `Reveal` jump-scroll/print visibility, localized contact labels, and structural CSP header enforcement (`P3-01`–`P3-06`).
 
-### Suite 3: Cross-Browser & Multi-Viewport Compatibility (`tests/compatibility/iphone-webkit.spec.ts` — 27 test runs across 3 iPhone devices × 3 locales)
+### Suite 3: Approved Brand Links (`tests/e2e/brand-links.spec.ts` — 10 test cases; 87 E2E tests total)
+- Verifies all 32 approved asset responses against their source checksums, separate AHD/Jaib ownership links, original CV destinations, five memberships in every locale, keyboard-readable tool names, project-specific technologies, and the owner's social account URLs.
+- Release documentation uses Playwright test discovery (`--list`) so locale-parameterized cases are counted correctly without launching a browser.
+
+### Suite 4: Cross-Browser & Multi-Viewport Compatibility (`tests/compatibility/iphone-webkit.spec.ts` — 27 test runs across 3 iPhone devices × 3 locales)
 - Emulates viewports across Chromium (`1440x900`, `1280x800`, `768x1024`, `390x844`, `320x640`) and real WebKit iPhone viewports (`iPhone SE`, `iPhone 13`, `iPhone 14 Pro Max`).
 - Evaluates `document.documentElement.scrollWidth <= window.innerWidth` across all canonical EN/AR/DE routes.
 
-### Suite 4: Automated WCAG 2.1 AA Audit (`@axe-core/playwright`)
+### Suite 5: Automated WCAG 2.1 AA Audit (`@axe-core/playwright`)
 - Evaluates color contrast, heading hierarchy, aria attribute validity, button names, and image alt attributes.
 - Fails the build if any `serious` or `critical` violation is detected.
 

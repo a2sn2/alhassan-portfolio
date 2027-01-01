@@ -98,8 +98,8 @@ const rawCertifications: CredentialItem[] = [
   },
   {
     id: "cert-ai-approach-2025",
-    title: "النهج الحديث للذكاء الاصطناعي",
-    issuer: "جامعة ذمار",
+    title: "تحليل البيانات والتعلّم الآلي",
+    issuer: "نادي نهج الذكاء الاصطناعي",
     year: "2025",
     category: "AI & Data",
   },
