@@ -64,7 +64,7 @@
     box-shadow: 0 0 0 0 transparent;
   }
   35% {
-    box-shadow: 0 0 0 2px var(--color-brand-border, rgba(228, 18, 45, 0.28));
+    box-shadow: 0 0 0 2px var(--color-brand-border);
   }
   100% {
     box-shadow: 0 0 0 0 transparent;

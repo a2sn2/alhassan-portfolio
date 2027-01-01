@@ -35,8 +35,8 @@ const notoSansArabic = Noto_Sans_Arabic({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F3F2F7" },
-    { media: "(prefers-color-scheme: dark)", color: "#121316" },
+    { media: "(prefers-color-scheme: light)", color: "#F1EDE6" },
+    { media: "(prefers-color-scheme: dark)", color: "#303031" },
   ],
   colorScheme: "light dark",
   width: "device-width",

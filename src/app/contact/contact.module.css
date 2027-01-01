@@ -83,7 +83,7 @@
 
 .cvQuickJump:hover {
   background-color: color-mix(in srgb, var(--color-brand) 16%, transparent);
-  border-color: var(--color-brand);
+  border-color: var(--color-primary-border);
 }
 
 .cvQuickJump:focus-visible {
@@ -149,7 +149,7 @@
 }
 
 .channelCard:hover {
-  border-color: var(--color-brand);
+  border-color: var(--color-primary-border);
   background-color: var(--color-surface-hover);
   transform: translateX(4px);
 }
@@ -286,7 +286,7 @@
 }
 
 .cvVariantItem:hover {
-  border-color: var(--color-brand);
+  border-color: var(--color-primary-border);
   background-color: var(--color-surface-hover);
   transform: translateX(3px);
 }

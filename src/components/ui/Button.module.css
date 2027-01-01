@@ -33,17 +33,17 @@
 /* Primary Action */
 .primary {
   background-color: var(--color-brand);
-  color: #FFFFFF;
-  border-color: var(--color-brand);
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--color-brand) 24%, transparent);
+  color: var(--color-primary-foreground);
+  border-color: var(--color-primary-border);
+  box-shadow: var(--shadow-subtle);
 }
 
 .primary:hover {
   background-color: var(--color-brand-hover);
-  border-color: var(--color-brand-hover);
-  color: #FFFFFF;
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-foreground);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--color-brand) 30%, transparent);
+  box-shadow: var(--shadow-subtle);
 }
 
 .primary:active {
@@ -54,7 +54,7 @@
 .secondary {
   background-color: var(--color-surface-primary);
   color: var(--color-text-primary);
-  border-color: var(--color-border);
+  border-color: var(--color-control-border);
   box-shadow: var(--shadow-subtle);
 }
 

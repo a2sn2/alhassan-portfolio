@@ -43,7 +43,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: #FFFFFF;
+  background-color: var(--color-surface-primary);
 }
 
 /* Dark mode studio frame: controlled neutral boundary */
@@ -90,7 +90,7 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: #FFFFFF;
+  background-color: var(--color-surface-primary);
 }
 
 /* Dark mode formal frame: deliberate photographic matting frame

@@ -1,54 +1,63 @@
 :root {
-  /* ==========================================================================
-     Direction B — Independent Personal Identity (Light Theme Default)
-     ========================================================================== */
-  --color-canvas: #F7F6F3;
-  --color-surface-primary: #FFFFFF;
-  --color-surface-muted: #EEECE6;
-  --color-surface-elevated: #FFFFFF;
-  --color-surface-hover: #F2F0EA;
+  /* 2027 identity — Burgundy, Warm Ivory, Soft Charcoal. */
+  --brand-burgundy: #702F37;
+  --brand-ivory: #F1EDE6;
+  --brand-charcoal: #303031;
+  --burgundy-line: #DACBC7;
+  --burgundy-pale: #E4DAD4;
+  --burgundy-mid: #BDA1A0;
+  --burgundy-dark: #622F36;
+  --burgundy-on-dark: #D1BEBA;
+  --neutral-faint: #D4D1CB;
+  --neutral-soft: #797876;
 
-  --color-text-primary: #28282A;
-  --color-text-secondary: #5E6068;
-  --color-text-tertiary: #5D5E65;
-  --color-text-muted: var(--color-text-tertiary);
-  --color-text-inverse: #FFFFFF;
+  color-scheme: light;
+  --color-canvas: var(--brand-ivory);
+  --color-surface-primary: #EAE6E0;
+  --color-surface-muted: #EAE6E0;
+  --color-surface-elevated: var(--brand-ivory);
+  --color-surface-hover: var(--burgundy-pale);
+  --color-text-primary: var(--brand-charcoal);
+  --color-text-secondary: #666564;
+  --color-text-tertiary: #666564;
+  --color-text-muted: var(--color-text-secondary);
+  --color-text-inverse: var(--brand-ivory);
+  --color-border: var(--neutral-faint);
+  --color-border-subtle: var(--neutral-faint);
+  --color-border-strong: var(--neutral-soft);
+  --color-control-border: var(--neutral-soft);
+  --color-brand: var(--brand-burgundy);
+  --color-brand-hover: var(--burgundy-dark);
+  --color-brand-pressed: var(--burgundy-dark);
+  --color-brand-subtle: var(--burgundy-pale);
+  --color-brand-border: var(--burgundy-line);
+  --color-brand-text: var(--brand-burgundy);
+  --color-legacy-red: var(--brand-burgundy);
+  --color-icon-ink: var(--brand-charcoal);
+  --color-primary: var(--brand-burgundy);
+  --color-primary-foreground: var(--brand-ivory);
+  --color-primary-border: var(--brand-burgundy);
+  --color-primary-hover: var(--burgundy-dark);
+  --color-brandmark-bg: var(--brand-burgundy);
+  --color-brandmark-fg: var(--brand-ivory);
+  --color-brandmark-shadow: transparent;
+  --color-focus: var(--brand-burgundy);
+  --color-selection: var(--burgundy-pale);
+  --color-selection-text: var(--brand-charcoal);
+  --color-error: #9E2434;
+  --color-success: #24733B;
 
-  --color-border: #E4E1D9;
-  --color-border-subtle: #ECE9E2;
-  --color-border-strong: #D5D1C7;
-
-  /* Direction B Personal Burgundy (#A82C3C) */
-  --color-brand: #A82C3C;
-  --color-brand-hover: #942634;
-  --color-brand-pressed: #7F1F2B;
-  --color-brand-subtle: rgba(168, 44, 60, 0.08);
-  --color-brand-border: rgba(168, 44, 60, 0.22);
-  --color-brand-text: #9E2434;
-  --color-legacy-red: #A82C3C;
-  --color-icon-ink: #28282A;
-
-  /* Adaptive Personal Brandmark Tokens */
-  --color-brandmark-bg: var(--color-brand);
-  --color-brandmark-fg: #FFFFFF;
-  --color-brandmark-shadow: color-mix(in srgb, var(--color-brandmark-bg) 28%, transparent);
-
-  --color-focus: #A82C3C;
-  --color-error: #A82C3C;
-  --color-success: #28A745;
-
-  /* Backward Compatibility Aliases */
+  /* Aliases used by existing components. */
   --color-bg: var(--color-canvas);
   --color-surface: var(--color-surface-primary);
+  --color-text: var(--color-text-primary);
   --color-surface-hover-legacy: var(--color-surface-hover);
-  --color-accent: var(--color-brand);
+  --color-accent: var(--color-brand-text);
   --color-accent-subtle: var(--color-brand-subtle);
   --color-accent-hover: var(--color-brand-hover);
-
-  /* Elevation Shadows */
-  --shadow-subtle: 0 2px 8px rgba(30, 25, 20, 0.04);
-  --shadow-card: 0 14px 36px rgba(30, 25, 20, 0.06);
-  --shadow-elevated: 0 20px 48px rgba(30, 25, 20, 0.10);
+  --shadow-subtle: 0 2px 8px rgb(48 48 49 / 4%);
+  --shadow-card: 0 14px 36px rgb(48 48 49 / 6%);
+  --shadow-elevated: 0 20px 48px rgb(48 48 49 / 10%);
 
   /* ==========================================================================
      Typography Stack & Harmonic Fluid Scale
@@ -126,46 +135,34 @@
   --z-skip-link: 999;
 }
 
-/* ==========================================================================
-   Direction B — Independent Personal Identity (Dark Theme Overrides)
-   ========================================================================== */
+/* 2027 identity — dark overrides use the existing theme switch. */
 html[data-theme="dark"] {
-  --color-canvas: #101114;
-  --color-surface-primary: #17181D;
-  --color-surface-muted: #1E1F25;
-  --color-surface-elevated: #24252D;
-  --color-surface-hover: #22232B;
-
-  --color-text-primary: #F4F4F6;
-  --color-text-secondary: #A8A9B2;
-  --color-text-tertiary: #9B9DA6;
-  --color-text-muted: var(--color-text-tertiary);
-  --color-text-inverse: #101114;
-
-  --color-border: #282930;
-  --color-border-subtle: #1F2026;
-  --color-border-strong: #353742;
-
-  /* Direction B Luminous Burgundy in Dark Theme */
-  --color-brand: #B83B4C;
-  --color-brand-hover: #CB4557;
-  --color-brand-pressed: #A82C3C;
-  --color-brand-subtle: rgba(184, 59, 76, 0.14);
-  --color-brand-border: rgba(184, 59, 76, 0.28);
-  --color-brand-text: #EE8595;
-  --color-icon-ink: #A8A9B2;
-
-  /* Adaptive Personal Brandmark Tokens */
-  --color-brandmark-bg: var(--color-brand);
-  --color-brandmark-fg: #FFFFFF;
-  --color-brandmark-shadow: color-mix(in srgb, var(--color-brandmark-bg) 28%, transparent);
-
-  --color-focus: #EE8595;
-  --color-error: #B83B4C;
-
-  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.25);
-  --shadow-card: 0 16px 44px rgba(0, 0, 0, 0.45);
-  --shadow-elevated: 0 22px 55px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+  --color-canvas: var(--brand-charcoal);
+  --color-surface-primary: #3C3B3C;
+  --color-surface-muted: #3C3B3C;
+  --color-surface-elevated: #3C3B3C;
+  --color-surface-hover: #3C3B3C;
+  --color-text-primary: var(--brand-ivory);
+  --color-text-secondary: #B7B4B0;
+  --color-text-tertiary: #B7B4B0;
+  --color-text-inverse: var(--brand-charcoal);
+  --color-border: #595857;
+  --color-border-subtle: #595857;
+  --color-border-strong: #878582;
+  --color-control-border: #878582;
+  --color-brand-subtle: #3C3B3C;
+  --color-brand-border: var(--burgundy-mid);
+  --color-brand-text: var(--burgundy-on-dark);
+  --color-icon-ink: #B7B4B0;
+  --color-primary-border: var(--burgundy-mid);
+  --color-focus: var(--burgundy-on-dark);
+  --color-selection: var(--burgundy-on-dark);
+  --color-error: #EE8595;
+  --color-success: #A2CEAB;
+  --shadow-subtle: 0 2px 8px rgb(48 48 49 / 16%);
+  --shadow-card: 0 16px 44px rgb(48 48 49 / 24%);
+  --shadow-elevated: 0 22px 55px rgb(48 48 49 / 32%);
 }
 
 /* ==========================================================================
