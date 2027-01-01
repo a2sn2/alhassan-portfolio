@@ -94,7 +94,7 @@
   font-weight: var(--weight-medium);
   padding: 5px 12px;
   border-radius: var(--radius-full);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   background-color: var(--color-surface-primary);
   color: var(--color-text-secondary);
   cursor: pointer;
@@ -108,9 +108,9 @@
 }
 
 .filterBtnActive {
-  border-color: var(--color-brand);
+  border-color: var(--color-primary-border);
   background-color: var(--color-brand);
-  color: #FFFFFF;
+  color: var(--color-primary-foreground);
   font-weight: var(--weight-semibold);
 }
 
@@ -216,7 +216,7 @@
 
 .certActionLink:hover {
   background-color: var(--color-brand);
-  color: #FFFFFF;
+  color: var(--color-primary-foreground);
 }
 
 .certActionArrow {

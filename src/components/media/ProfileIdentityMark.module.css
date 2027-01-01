@@ -43,7 +43,7 @@
 
 :global(html[data-theme="dark"]) .editorialPortrait {
   padding: 7px;
-  background-color: #17181D;
+  background-color: var(--color-surface-primary);
   border: 1px solid var(--color-border);
   border-radius: 24px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);

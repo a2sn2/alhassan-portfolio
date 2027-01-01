@@ -53,9 +53,9 @@
 }
 
 .roleTabSelected {
-  border-color: var(--color-brand);
+  border-color: var(--color-primary-border);
   background-color: color-mix(in srgb, var(--color-brand) 8%, var(--color-surface-primary));
-  box-shadow: 0 2px 10px rgba(228, 18, 45, 0.12);
+  box-shadow: var(--shadow-subtle);
 }
 
 .roleTabSelected::before {
@@ -240,18 +240,18 @@
 }
 
 .stageNodeDotPassed {
-  border-color: var(--color-brand);
+  border-color: var(--color-primary-border);
   background-color: var(--color-surface-primary);
 }
 
 .stageNodeDotSelected {
-  border-color: var(--color-brand);
+  border-color: var(--color-primary-border);
   background-color: var(--color-brand);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 25%, transparent);
 }
 
 .stageNodeDotCurrent {
-  border-color: var(--color-brand);
+  border-color: var(--color-primary-border);
 }
 
 .stageButtonContent {
@@ -444,11 +444,11 @@
 }
 
 .contextualNodePassed .contextualDot {
-  border-color: var(--color-brand);
+  border-color: var(--color-primary-border);
 }
 
 .contextualNodeSelected .contextualDot {
-  border-color: var(--color-brand);
+  border-color: var(--color-primary-border);
   background-color: var(--color-brand);
 }
 
@@ -593,7 +593,7 @@
 }
 
 .mobileJourneyItemOpen {
-  border-color: var(--color-brand);
+  border-color: var(--color-primary-border);
 }
 
 .mobileTrigger {
@@ -712,7 +712,7 @@
 }
 
 .mobileStageBtnActive {
-  border-color: var(--color-brand);
+  border-color: var(--color-primary-border);
   background-color: color-mix(in srgb, var(--color-brand) 8%, var(--color-surface-primary));
 }
 
@@ -727,12 +727,12 @@
 }
 
 .mobileStageDotActive {
-  border-color: var(--color-brand);
+  border-color: var(--color-primary-border);
   background-color: var(--color-brand);
 }
 
 .mobileStageDotCurrent {
-  border-color: var(--color-brand);
+  border-color: var(--color-primary-border);
 }
 
 .mobileStageTextGroup {

@@ -26,6 +26,11 @@
 
 /* Subtle selection styling */
 ::selection {
-  background-color: var(--color-accent);
-  color: #FFFFFF;
+  background-color: var(--color-selection);
+  color: var(--color-selection-text);
+}
+
+/* Functional boundaries stay distinct from decorative separators. */
+:where(input, textarea, select) {
+  border-color: var(--color-control-border);
 }
