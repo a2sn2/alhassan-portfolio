@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import styles from "./Sections.module.css";
 import { Container } from "@/components/ui/Container";
-import { Badge } from "@/components/ui/Badge";
 import { Identity } from "@/contracts/identity";
 import { HeroPortraitStage } from "@/components/media/HeroPortraitStage";
 import { SupportedLocale } from "@/content/profileMedia";
@@ -72,9 +71,6 @@ export function HeroSection({ content, locale }: HeroSectionProps) {
             {/* Main Identity & Positioning Column */}
             <div className={styles.heroContent}>
               <div className={styles.heroMeta}>
-                <Badge variant="accent" showDot={content.statusBadge.showDot}>
-                  {content.statusBadge.label}
-                </Badge>
 
                 {content.location && (
                   <span className={styles.locationBadge}>

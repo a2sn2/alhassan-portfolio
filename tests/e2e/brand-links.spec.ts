@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import sharp from "sharp";
 
 test("all 32 approved original marks are served intact without active SVG content", async ({ request }) => {
   const manifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "docs/brand-assets/manifest.json"), "utf8"));
@@ -15,6 +16,17 @@ test("all 32 approved original marks are served intact without active SVG conten
     expect(createHash("sha256").update(body).digest("hex"), asset.id).toBe(asset.sha256);
     if (asset.file.endsWith(".svg")) expect(body.toString("utf8"), asset.id).not.toMatch(/<(?:script|foreignObject)\b|\bon\w+\s*=|javascript:/i);
   }
+  const derivatives = JSON.parse(fs.readFileSync(path.join(process.cwd(), "docs/brand-assets/transparent-derivatives.json"), "utf8"));
+  expect(derivatives.assets).toHaveLength(12);
+  for (const asset of derivatives.assets) {
+    const response = await request.get(`/${asset.file.replace(/^public\//, "")}`);
+    expect(response.status(), asset.id).toBe(200);
+    const body = await response.body();
+    expect(createHash("sha256").update(body).digest("hex"), asset.id).toBe(asset.sha256);
+    const stats = await sharp(body).ensureAlpha().stats();
+    expect(stats.channels[3].min, `${asset.id} has a transparent canvas`).toBe(0);
+    expect(stats.channels[3].max, `${asset.id} retains visible ink`).toBe(255);
+  }
 });
 
 for (const locale of ["en", "ar", "de"] as const) {
@@ -26,7 +38,7 @@ for (const locale of ["en", "ar", "de"] as const) {
     await expect(group).toBeVisible();
     await expect(group.locator('[data-brand="ahd"]')).toHaveAttribute("href", "https://www.ahdfinancial.com/");
     await expect(group.locator('[data-brand="jaib"]')).toHaveAttribute("href", "https://e-jaib.com/ar/aboutUs");
-    await expect(group).toContainText(locale === "ar" ? "جيب مملوكة" : locale === "de" ? "Jaib ist ein Produkt von AHD" : "Jaib is owned by AHD");
+    await expect(group).toHaveAccessibleName(new RegExp(locale === "ar" ? "جيب مملوكة" : locale === "de" ? "Jaib ist ein Produkt von AHD" : "Jaib is owned by AHD"));
     await expect(page.locator('button a[data-brand], a a[data-brand]')).toHaveCount(0);
     await page.goto(`${prefix}/experience#glory-civilization-schools`);
     await expect(page.locator('[role="tabpanel"]:visible [data-brand="schools"]')).toHaveAttribute("href", "https://www.facebook.com/majdalhadaraschools");
@@ -54,9 +66,13 @@ for (const locale of ["en", "ar", "de"] as const) {
     await page.goto(`${prefix}/projects/foundationkit-dotnet`);
     await expect(page.locator('main [data-brand="dotnet"]')).toHaveAttribute("href", "https://dotnet.microsoft.com/");
     await expect(page.locator('main [data-brand="python"]')).toHaveCount(0);
-    await expect(page.locator('footer [data-brand="github"]')).toHaveAttribute("href", "https://github.com/a2sn2");
-    await expect(page.locator('footer [data-brand="linkedin"]')).toHaveAttribute("href", "https://www.linkedin.com/in/a2sn4");
-    await expect(page.locator('footer [data-brand="instagram"]')).toHaveAttribute("href", "https://www.instagram.com/a2s.n4");
+    await page.goto(`${prefix}/contact`);
+    await expect(page.locator('main [data-brand="github"]')).toHaveAttribute("href", "https://github.com/a2sn2");
+    await expect(page.locator('main [data-brand="linkedin"]')).toHaveAttribute("href", "https://www.linkedin.com/in/a2sn4");
+    await expect(page.locator('main [data-brand="instagram"]')).toHaveAttribute("href", "https://www.instagram.com/a2s.n4");
+    await expect(page.locator('footer a')).toHaveCount(0);
+    await expect(page.locator('footer')).toContainText('2026');
+    await expect(page.locator('header button[class*="searchTrigger"]')).toHaveCount(0);
     for (const link of await page.locator('a[data-brand]').all()) {
       await expect(link).toHaveAttribute("target", "_blank");
       await expect(link).toHaveAttribute("rel", "noopener noreferrer");

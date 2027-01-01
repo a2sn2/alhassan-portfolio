@@ -1,0 +1,138 @@
+{
+  "authorization": "Owner explicitly selected programmatic background removal with original source preservation.",
+  "originalManifest": "docs/brand-assets/manifest.json",
+  "assets": [
+    {
+      "id": "ahd",
+      "file": "public/brands/transparent/ahd.png",
+      "source": "public/brands/ahd.jpg",
+      "sourceSHA256": "b089e825537d8bd579b3350d22007f0d63c06443fcc1332c780790f0c15502c1",
+      "sha256": "b18f060cdaa559aca4bfb8db08f26154f5a4fc43ebbd63de922f01b994d35225",
+      "width": 115,
+      "height": 180,
+      "method": "white matte; original colored interiors retained; anti-aliased edge unmatting",
+      "bytes": 12072
+    },
+    {
+      "id": "jaib",
+      "file": "public/brands/transparent/jaib.png",
+      "source": "public/brands/jaib.svg",
+      "sourceSHA256": "4fc699770d78c43a2e661237e9f0ebb033d6a9c97e5afbad601315e5f06227aa",
+      "sha256": "86f41b4395f4060f706f69c4e8e919fe66a14ea4c90a09f756122456708c0f50",
+      "width": 90,
+      "height": 91,
+      "method": "white matte; original colored interiors retained; anti-aliased edge unmatting",
+      "bytes": 1428
+    },
+    {
+      "id": "schools",
+      "file": "public/brands/transparent/schools.png",
+      "source": "public/brands/schools.jpg",
+      "sourceSHA256": "e1e4595e39f755689078af07e5f93768ea81ce52ac0d05c29474cd5cfa642f53",
+      "sha256": "bea3e314cfc545263b81b6beb7b244b219fb8eca3d57d0345dd5330832e4a4e0",
+      "width": 830,
+      "height": 695,
+      "method": "white matte; original colored interiors retained; anti-aliased edge unmatting",
+      "bytes": 507802
+    },
+    {
+      "id": "sanaa",
+      "file": "public/brands/transparent/sanaa.png",
+      "source": "public/brands/sanaa.png",
+      "sourceSHA256": "0c42dd749cce9f211a6f9c41a3370b2b8fe1d17a0bbd8a189bb7689de830dc60",
+      "sha256": "b0aaf514c0e6a0e4682b0401c900372148fb487db6bb153bde141fedea6cf2e1",
+      "width": 175,
+      "height": 200,
+      "method": "white matte; original colored interiors retained; anti-aliased edge unmatting",
+      "bytes": 52789
+    },
+    {
+      "id": "stc",
+      "file": "public/brands/transparent/stc.png",
+      "source": "public/brands/stc.jpg",
+      "sourceSHA256": "c411261d0728baa4385dcb1cfb2aeb7e10e1032e16d4e1bc2a0c5663cbc6e3da",
+      "sha256": "b05944111ac7ea3dfc19e2068aa71555c9e732a4349f707b3ab9cf99fc48559f",
+      "width": 300,
+      "height": 280,
+      "method": "white matte; original colored interiors retained; anti-aliased edge unmatting",
+      "bytes": 129890
+    },
+    {
+      "id": "cyber",
+      "file": "public/brands/transparent/cyber.png",
+      "source": "public/brands/cyber.jpg",
+      "sourceSHA256": "0167a96f8bb56b597979db78544f613829531f637ba65cf4b7ac0b62dd8abb7b",
+      "sha256": "f616ae276d1c2189e2271140efc710db9696c9847b29eb24bcf359c57e5de2ad",
+      "width": 130,
+      "height": 120,
+      "method": "Locally estimated blue photographic matte (median 15); original shield/brain RGB retained",
+      "bytes": 33588
+    },
+    {
+      "id": "aiapproach",
+      "file": "public/brands/transparent/aiapproach.png",
+      "source": "public/brands/aiapproach.jpg",
+      "sourceSHA256": "96e86c672f162627beb8bac4b9569de1287d7a88e4bfa33174cdeeff6c8f4d9b",
+      "sha256": "3c806c46f664482f3f983d53b5b302637da269385fd1b77174552731409a116c",
+      "width": 155,
+      "height": 155,
+      "method": "white matte; original colored interiors retained; anti-aliased edge unmatting",
+      "bytes": 33920
+    },
+    {
+      "id": "elite",
+      "file": "public/brands/transparent/elite.png",
+      "source": "public/brands/elite.png",
+      "sourceSHA256": "b46140ce7d77c5e7fc9fbadc7a41f719fb04114c3fb8487248fce3b168a3b247",
+      "sha256": "3adbc99f58f754eab8ff7cff94e604171a36a227b10edccebe083e4af93fe9a4",
+      "width": 230,
+      "height": 230,
+      "method": "white matte; original colored interiors retained; anti-aliased edge unmatting",
+      "bytes": 50400
+    },
+    {
+      "id": "intern",
+      "file": "public/brands/transparent/intern.png",
+      "source": "public/brands/intern.png",
+      "sourceSHA256": "80e6b4df8337ee80236781bb15655dec6299cdf2825724209eb2408734a886bb",
+      "sha256": "72a64d38fc679b60e26ea0abfe5fe8e2fee8f6d417678798aeba4a60899d2af7",
+      "width": 155,
+      "height": 155,
+      "method": "Dark navy certificate canvas removed; pink brand disk and white human pictogram retained",
+      "bytes": 21704
+    },
+    {
+      "id": "nastatee",
+      "file": "public/brands/transparent/nastatee.png",
+      "source": "public/brands/nastatee.jpg",
+      "sourceSHA256": "1ee04dd119cf308101166a435d09fef7ccf447fdbf0b3cf823e41581b7c304a7",
+      "sha256": "e33a913857a1fe98bff362de509cf7ac7f0970242e6793ab4666bd4bf24f2c58",
+      "width": 395,
+      "height": 360,
+      "method": "white matte; original colored interiors retained; anti-aliased edge unmatting",
+      "bytes": 146490
+    },
+    {
+      "id": "github",
+      "file": "public/brands/transparent/github.png",
+      "source": "public/brands/github.png",
+      "sourceSHA256": "6d6ef7bede0416b6ebee2014be5852576dbce89235fe16ea5c44ed01bd522132",
+      "sha256": "404ef57b45dea8aa6089db2daf2058612185cc5e20968289bf8d708178a61aab",
+      "width": 560,
+      "height": 560,
+      "method": "white matte; original colored interiors retained; anti-aliased edge unmatting",
+      "bytes": 20877
+    },
+    {
+      "id": "water",
+      "file": "public/brands/transparent/water.png",
+      "source": "public/brands/water.svg",
+      "sourceSHA256": "5be1c2254f7148b38f2d8455bbb85a28343503ffa62c321665a721ae734908b9",
+      "sha256": "fc3fd09ee4b964520e69ba4ba2b8cad1e89f1c4e1bb4d018315cf4ce33df857b",
+      "width": 811,
+      "height": 1225,
+      "method": "Existing transparent colored water pictogram isolated from accompanying white wordmark",
+      "bytes": 219906
+    }
+  ]
+}

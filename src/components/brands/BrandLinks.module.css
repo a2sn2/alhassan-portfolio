@@ -7,21 +7,26 @@
   inline-size: 52px;
   block-size: 52px;
   padding: 8px;
-  border: 1px solid var(--color-border);
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
-  background: #fff;
+  background: transparent;
   text-decoration: none;
   vertical-align: middle;
 }
 
 .compact { inline-size: 44px; block-size: 44px; padding: 6px; }
-.darkSurface { background: #303031; }
+.darkSurface { background: transparent; }
 .visual { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
-.link:hover { border-color: var(--color-brand); }
+.link:hover { border-color: var(--color-brand); background: var(--color-surface-primary); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .link:hover { transform: none; } }
 .link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .group { margin-block: var(--space-3); }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-inline-size: 0; }
-.ownership { margin-block: var(--space-2) 0; font-size: var(--text-xs); line-height: 1.6; color: var(--color-text-secondary); }
+.connector { inline-size: 20px; block-size: 1px; background: var(--color-brand); opacity: .45; }
+:global([data-theme="dark"]) .link[data-brand="github"] .visual { filter: invert(1); }
+:global([data-theme="dark"]) .link:is([data-brand="ahd"], [data-brand="aiapproach"], [data-brand="elite"], [data-brand="spe"]) .visual {
+  filter: drop-shadow(0 0 .6px rgba(241, 238, 231, .85));
+}
 
 .link[data-tooltip-open]::after {
   content: attr(data-brand-name);

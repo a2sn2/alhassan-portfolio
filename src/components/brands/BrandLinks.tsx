@@ -87,11 +87,13 @@ export function BrandLinks({ ids, locale = "en", compact = false, ownership = fa
     ? "Jaib ist ein Produkt von AHD Financial Services"
     : "Jaib is owned by AHD Financial Services";
   return (
-    <div className={styles.group} data-brand-group={ownership ? "ahd-jaib" : undefined}>
+    <div className={styles.group} data-brand-group={ownership ? "ahd-jaib" : undefined} role={ownership ? "group" : undefined} aria-label={ownership ? relation : undefined}>
       <div className={styles.row}>
-        {ids.map((id) => <BrandLink key={id} id={id} locale={locale} compact={compact} />)}
+        {ids.map((id, index) => <React.Fragment key={id}>
+          {ownership && index > 0 && <span className={styles.connector} aria-hidden="true" />}
+          <BrandLink id={id} locale={locale} compact={compact} />
+        </React.Fragment>)}
       </div>
-      {ownership && <p className={styles.ownership}>{relation}</p>}
     </div>
   );
 }

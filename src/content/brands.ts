@@ -25,12 +25,7 @@ export const brandAssets = {
       "de": "AHD Financial Services"
     },
     "href": "https://www.ahdfinancial.com/",
-    "src": "/brands/ahd.jpg",
-    "crop": {
-      "viewBox": "385 35 115 180",
-      "width": 500,
-      "height": 250
-    }
+    "src": "/brands/transparent/ahd.png"
   },
   "jaib": {
     "name": {
@@ -39,7 +34,7 @@ export const brandAssets = {
       "de": "JAIB Wallet"
     },
     "href": "https://e-jaib.com/ar/aboutUs",
-    "src": "/brands/jaib.svg"
+    "src": "/brands/transparent/jaib.png"
   },
   "water": {
     "name": {
@@ -48,7 +43,7 @@ export const brandAssets = {
       "de": "Hodeidah Water & Sanitation"
     },
     "href": "https://www.hwslcye.com/",
-    "src": "/brands/water.svg"
+    "src": "/brands/transparent/water.png"
   },
   "rahma": {
     "name": {
@@ -71,12 +66,7 @@ export const brandAssets = {
       "de": "Glory of Civilization Schools"
     },
     "href": "https://www.facebook.com/majdalhadaraschools",
-    "src": "/brands/schools.jpg",
-    "crop": {
-      "viewBox": "110 45 830 695",
-      "width": 1005,
-      "height": 986
-    }
+    "src": "/brands/transparent/schools.png"
   },
   "twintech": {
     "name": {
@@ -94,13 +84,7 @@ export const brandAssets = {
       "de": "Sana’a University — Engineering"
     },
     "href": "https://su.edu.ye/ce/en/home-en/",
-    "src": "/brands/sanaa.png",
-    "crop": {
-      "viewBox": "75 130 175 200",
-      "width": 991,
-      "height": 1400,
-      "transform": "translate(0 991) rotate(-90)"
-    }
+    "src": "/brands/transparent/sanaa.png"
   },
   "newhorizons": {
     "name": {
@@ -123,12 +107,7 @@ export const brandAssets = {
       "de": "Science & Technology Center"
     },
     "href": "https://www.facebook.com/sanaa.stc",
-    "src": "/brands/stc.jpg",
-    "crop": {
-      "viewBox": "100 45 300 280",
-      "width": 500,
-      "height": 500
-    }
+    "src": "/brands/transparent/stc.png"
   },
   "cyber": {
     "name": {
@@ -137,12 +116,7 @@ export const brandAssets = {
       "de": "CyberAI Club"
     },
     "href": "https://iutt.edu.ye/ar/%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D8%A3%D8%AA%D9%85%D8%AA%D8%A9-%D9%88%D9%88%D9%83%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A/",
-    "src": "/brands/cyber.jpg",
-    "crop": {
-      "viewBox": "895 20 130 120",
-      "width": 1080,
-      "height": 1080
-    }
+    "src": "/brands/transparent/cyber.png"
   },
   "aiapproach": {
     "name": {
@@ -151,12 +125,7 @@ export const brandAssets = {
       "de": "AI Approach Club"
     },
     "href": "https://aiapproachclub.com/",
-    "src": "/brands/aiapproach.jpg",
-    "crop": {
-      "viewBox": "78 35 155 155",
-      "width": 320,
-      "height": 320
-    }
+    "src": "/brands/transparent/aiapproach.png"
   },
   "elite": {
     "name": {
@@ -165,13 +134,7 @@ export const brandAssets = {
       "de": "Yemeni Elite Association"
     },
     "href": "https://www.facebook.com/profile.php?id=61572728274907",
-    "src": "/brands/elite.png",
-    "crop": {
-      "viewBox": "220 60 230 230",
-      "width": 1131,
-      "height": 1600,
-      "transform": "translate(1600 0) rotate(90)"
-    }
+    "src": "/brands/transparent/elite.png"
   },
   "intern": {
     "name": {
@@ -180,12 +143,7 @@ export const brandAssets = {
       "de": "Yemen Intern"
     },
     "href": "https://yemenintern.com/",
-    "src": "/brands/intern.png",
-    "crop": {
-      "viewBox": "105 870 155 155",
-      "width": 1600,
-      "height": 1132
-    }
+    "src": "/brands/transparent/intern.png"
   },
   "alhamdi": {
     "name": {
@@ -209,12 +167,7 @@ export const brandAssets = {
       "de": "Nastatee Charity Association"
     },
     "href": "https://www.facebook.com/WeC7n",
-    "src": "/brands/nastatee.jpg",
-    "crop": {
-      "viewBox": "285 190 395 360",
-      "width": 960,
-      "height": 960
-    }
+    "src": "/brands/transparent/nastatee.png"
   },
   "spe": {
     "name": {
@@ -259,7 +212,7 @@ export const brandAssets = {
       "de": "GitHub"
     },
     "href": "https://brand.github.com/foundations/logo",
-    "src": "/brands/github.png"
+    "src": "/brands/transparent/github.png"
   },
   "linkedin": {
     "name": {
