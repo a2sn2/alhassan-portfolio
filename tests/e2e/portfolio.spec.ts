@@ -39,7 +39,7 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
     await expect(h1).toContainText("Baligh ALShami");
 
     // Verified positioning & status
-    await expect(page.locator("text=Available for Engineering Opportunities")).toBeVisible();
+    await expect(page.locator("text=Available for Engineering Opportunities")).toHaveCount(0);
     await expect(page.locator("main").locator("text=Sana'a, Yemen")).toBeVisible();
 
     // Featured Work and Experience snapshots exist on Homepage
@@ -78,21 +78,13 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
     await page.goto("/");
     await page.waitForLoadState("networkidle");
 
-    // Open palette via header trigger button or shortcut
-    const searchBtn = page.locator('button[aria-label*="command palette" i]').first();
-    await expect(searchBtn).toBeVisible();
-    await searchBtn.click();
+    // The owner removed visible search controls; the keyboard utility remains accessible.
+    await expect(page.locator('header button[class*="searchTrigger"]')).toHaveCount(0);
+    await page.keyboard.press("Control+k");
 
     const dialog = page.getByRole("dialog", {
       name: "Portfolio Navigator & Command Palette",
     });
-    // In case click landed during hydration, trigger shortcut fallback
-    if (!(await dialog.isVisible())) {
-      await searchBtn.click();
-    }
-    if (!(await dialog.isVisible())) {
-      await page.keyboard.press("Control+k");
-    }
     await expect(dialog).toBeVisible();
 
     // Search input exists and receives focus
@@ -112,7 +104,7 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
     );
 
     // Reopen palette and test Escape key to close
-    await page.locator('button[aria-label*="command palette" i]').first().click();
+    await page.keyboard.press("Control+k");
     if (!(await dialog.isVisible())) {
       await page.keyboard.press("Control+k");
     }
@@ -580,7 +572,7 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
     await expect(h1).toContainText("بليغ الشامي");
 
     // Availability and location
-    await expect(page.locator("text=متاح للفرص الهندسية والتقنية")).toBeVisible();
+    await expect(page.locator("text=متاح للفرص الهندسية والتقنية")).toHaveCount(0);
     await expect(page.locator("main").locator("text=حدة – صنعاء – اليمن")).toBeVisible();
 
     // Featured Work and Experience snapshots exist on Arabic Homepage
@@ -652,16 +644,13 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
     await page.goto("/ar");
     await page.waitForLoadState("networkidle");
 
-    // Open palette via Arabic header trigger button ("تنقل")
-    const searchBtn = page.locator('header button[aria-label*="لوحة الأوامر"]').first();
-    await expect(searchBtn).toBeVisible();
-    await searchBtn.click();
-
+    await expect(page.locator('header button[class*="searchTrigger"]')).toHaveCount(0);
+    await page.keyboard.press("Control+k");
     const dialog = page.getByRole("dialog", {
       name: "المستكشف ولوحة الأوامر",
     });
     if (!(await dialog.isVisible())) {
-      await searchBtn.click();
+      await page.keyboard.press("Control+k");
     }
     if (!(await dialog.isVisible())) {
       await page.keyboard.press("Control+k");
@@ -955,7 +944,7 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
     // German role & location
     await expect(page.locator("text=Softwareentwickler").first()).toBeVisible();
     await expect(page.locator("text=Haddah, Sanaa, Jemen").first()).toBeVisible();
-    await expect(page.locator("text=Verfügbar für Software- & Engineering-Projekte")).toBeVisible();
+    await expect(page.locator("text=Verfügbar für Software- & Engineering-Projekte")).toHaveCount(0);
 
     // Featured Work and Experience snapshots exist on German Homepage
     await expect(page.locator("text=Ausgewählte Ingenieurarbeiten")).toBeVisible();
@@ -1036,16 +1025,13 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
     await page.goto("/de");
     await page.waitForLoadState("networkidle");
 
-    // Open palette
-    const searchBtn = page.locator('header button[aria-label*="Befehlspalette öffnen"]').first();
-    await expect(searchBtn).toBeVisible();
-    await searchBtn.click();
-
+    await expect(page.locator('header button[class*="searchTrigger"]')).toHaveCount(0);
+    await page.keyboard.press("Control+k");
     const dialog = page.getByRole("dialog", {
       name: "Portfolio-Navigator & Befehlspalette",
     });
     if (!(await dialog.isVisible())) {
-      await searchBtn.click();
+      await page.keyboard.press("Control+k");
     }
     if (!(await dialog.isVisible())) {
       await page.keyboard.press("Control+k");

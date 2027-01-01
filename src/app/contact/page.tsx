@@ -99,8 +99,7 @@ export default function ContactPage() {
             <div className={styles.noticeCard}>
               <span className={styles.noticeTitle}>Location & Time Zone</span>
               <p className={styles.noticeText}>
-                Based in Sana&apos;a, Yemen (UTC+3). Available for full-time engineering
-                roles, remote collaborations, and technical partnerships.
+                Based in {contactContent.location} (UTC+3).
               </p>
             </div>
           </Reveal>

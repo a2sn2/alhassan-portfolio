@@ -13,9 +13,9 @@ test.describe("Post-Audit Accessibility & UX Acceptance", () => {
       await page.goto(route);
       await page.waitForLoadState("networkidle");
 
-      const trigger = page.locator("header button[class*='searchTrigger']").first();
+      const trigger = page.locator("header a").first();
       await trigger.focus();
-      await trigger.click();
+      await page.keyboard.press("Control+k");
 
       const dialog = page.locator('[role="dialog"][aria-modal="true"][class*="palette"]');
       await expect(dialog).toBeVisible();
@@ -65,7 +65,7 @@ test.describe("Post-Audit Accessibility & UX Acceptance", () => {
       await expect(dialog).toHaveCount(0);
 
       const restoredToTrigger = await page.evaluate(() => {
-        return Boolean(document.activeElement?.className?.toString().includes("searchTrigger"));
+        return Boolean(document.activeElement?.matches("header a"));
       });
       expect(restoredToTrigger).toBe(true);
 
@@ -80,8 +80,8 @@ test.describe("Post-Audit Accessibility & UX Acceptance", () => {
     await page.setViewportSize({ width: 320, height: 720 });
     await page.goto("/");
     await page.waitForLoadState("networkidle");
-    const mobileTrigger = page.locator('header button[aria-label="Search & Navigator"]');
-    await mobileTrigger.click();
+    await expect(page.locator('header button[class*="searchTrigger"]')).toHaveCount(0);
+    await page.keyboard.press("Control+k");
     const mobileDialog = page.locator('[role="dialog"][aria-modal="true"][class*="palette"]');
     await expect(mobileDialog).toBeVisible();
     const closeBtn = mobileDialog.locator('button[class*="closeBtn"]');
@@ -252,10 +252,12 @@ test.describe("Post-Audit Accessibility & UX Acceptance", () => {
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
 
-    // P1-05: Footer Download CV links directly to #cv-downloads and target exists
+    // P1-05: Main Download CV links directly to #cv-downloads and target exists
     await page.goto("/");
     await page.waitForLoadState("networkidle");
-    const footerCv = page.locator('footer a[href="/contact#cv-downloads"]');
+    const footerCv = page.locator('main a[href="/contact#cv-downloads"]').first();
+    await expect(page.locator('footer a')).toHaveCount(0);
+    await expect(page.locator('footer')).toContainText('2026');
     await expect(footerCv).toBeVisible();
     await footerCv.click();
     await expect(page).toHaveURL(/\/contact#cv-downloads$/);
