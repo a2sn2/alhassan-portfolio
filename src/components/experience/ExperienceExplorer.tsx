@@ -9,6 +9,8 @@ import {
   normalizeExperienceHash,
 } from "@/content/experienceJourneys";
 import { cn } from "@/utils/cn";
+import { BrandLinks } from "@/components/brands/BrandLinks";
+import { experienceBrandIds } from "@/utils/brands";
 
 interface ExperienceExplorerProps {
   items: ExperienceItem[];
@@ -416,6 +418,7 @@ export function ExperienceExplorer({ items }: ExperienceExplorerProps) {
             )}
 
             <div className={styles.panelHeader}>
+              <BrandLinks ids={experienceBrandIds(selectedItem.id)} locale={locale} ownership={isJaibActive} />
               <div className={styles.roleTitleRow}>
                 <h2 className={styles.panelRole}>{selectedItem.role}</h2>
                 {selectedItem.isCurrent && (
@@ -549,6 +552,7 @@ export function ExperienceExplorer({ items }: ExperienceExplorerProps) {
                     id={`mobile-body-${item.id}`}
                     className={styles.mobileBody}
                   >
+                    <BrandLinks ids={experienceBrandIds(item.id)} locale={locale} />
                     <p className={styles.panelDescription}>
                       {item.description}
                     </p>
@@ -726,6 +730,7 @@ export function ExperienceExplorer({ items }: ExperienceExplorerProps) {
                       aria-labelledby={activeMobileRole.id}
                       className={styles.mobileActiveDetail}
                     >
+                      <BrandLinks ids={["ahd", "jaib"]} locale={locale} ownership />
                       <div className={styles.mobileActiveHeader}>
                         <h4 className={styles.mobileActiveRole}>
                           {activeMobileRole.role}

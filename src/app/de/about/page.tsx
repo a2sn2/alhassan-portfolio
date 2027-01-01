@@ -1,4 +1,5 @@
 import React from "react";
+import { BrandLink } from "@/components/brands/BrandLinks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -179,6 +180,7 @@ export default function GermanAboutPage() {
             <div className={styles.foundationGrid}>
               {/* Education Card */}
               <div className={styles.educationCard}>
+                <BrandLink id="twintech" locale="de" />
                 <span className={styles.cardKicker}>Akademische Grundlagen</span>
                 <h3 className={styles.degreeTitle}>{aboutContentDe.education.degree}</h3>
                 <div className={styles.institutionMeta}>

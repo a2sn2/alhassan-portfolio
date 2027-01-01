@@ -6,6 +6,8 @@ import { SkillGroup } from "@/contracts/skills";
 import { CredentialItem, CredentialCategory, MembershipItem } from "@/contracts/credentials";
 import { cn } from "@/utils/cn";
 import { PORTFOLIO_TREE_BASE } from "@/content/evidence";
+import { BrandLink, BrandLinks } from "@/components/brands/BrandLinks";
+import { credentialBrandIds, membershipBrandId, toolkitBrandIds } from "@/utils/brands";
 
 interface CapabilitiesMatrixProps {
   skillGroups: SkillGroup[];
@@ -87,6 +89,12 @@ export function CapabilitiesMatrix({
           </p>
         </div>
 
+        <div className={styles.toolkit}>
+          <h3 className={styles.toolkitHeading}>
+            {isAr ? "الأدوات وبيئات العمل" : isDe ? "Werkzeuge & Entwicklungsumgebungen" : "Tools & Development Environments"}
+          </h3>
+          <BrandLinks ids={toolkitBrandIds} locale={locale} />
+        </div>
         <div className={styles.skillsGrid} style={{ marginTop: "var(--space-6)" }}>
           {skillGroups.map((group, index) => {
             const anchorId = getSkillGroupAnchor(group, index);
@@ -164,6 +172,7 @@ export function CapabilitiesMatrix({
                   <span className={styles.ledgerYear}>
                     <bdi>{cert.year}</bdi>
                   </span>
+                  <BrandLinks ids={credentialBrandIds(cert.id)} locale={locale} compact />
                 </div>
 
                 <div className={styles.ledgerMainCell}>
@@ -225,6 +234,7 @@ export function CapabilitiesMatrix({
         <div className={styles.membershipGrid} style={{ marginTop: "var(--space-6)" }}>
           {memberships.map((m) => (
             <div key={m.id} className={styles.membershipCard}>
+              {membershipBrandId(m.id) && <BrandLink id={membershipBrandId(m.id)!} locale={locale} />}
               <h3 className={styles.membershipOrg}>{m.organization}</h3>
               <span className={styles.membershipRole}>{m.role}</span>
               <p className={styles.membershipDesc}>{m.description}</p>

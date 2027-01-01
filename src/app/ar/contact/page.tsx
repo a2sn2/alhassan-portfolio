@@ -1,4 +1,5 @@
 import React from "react";
+import { SocialBrandLinks } from "@/components/brands/BrandLinks";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
@@ -67,6 +68,7 @@ export default function ArabicContactPage() {
           {/* Direct Channels Column */}
           <Reveal delay={60} className={styles.channelsColumn}>
             <h2 className={styles.sectionTitle}>قنوات التواصل المباشرة</h2>
+            <SocialBrandLinks locale="ar" />
             <div className={styles.channelCards}>
               {contactContentAr.methods.map((method) => (
                 <div key={method.id} className={styles.channelItem}>
