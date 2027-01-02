@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { HomeUpdate } from "@/content/homeUpdates";
 import type { SupportedLocale } from "@/content/profileMedia";
@@ -14,7 +13,7 @@ const copy = {
       ["أثر", "التفاصيل تصنع الفرق.", "في وضوح التجربة، وفي العناية بما نبنيه خطوة بخطوة."],
     ],
     next: "رؤية أوضح. اتجاه جديد.", ending: "نغلق فصلًا ونبدأ آخر. المستقبل نصنعه خطوة بخطوة.",
-    action: "استكشف ما أبنيه", published: "نُشرت في",
+    published: "نُشرت في",
   },
   en: {
     category: "Editorial · Between two years", open: "Between two years", close: "Close the story", days: "365 days of work and exploration",
@@ -25,7 +24,7 @@ const copy = {
       ["Impact", "The details make a difference.", "In the clarity of an experience and the care we put into what we build, step by step."],
     ],
     next: "A clearer vision. A new direction.", ending: "One chapter closes and another begins. We shape the future one step at a time.",
-    action: "Explore what I’m building", published: "Published",
+    published: "Published",
   },
   de: {
     category: "Editorial · Zwischen zwei Jahren", open: "Zwischen zwei Jahren", close: "Geschichte schließen", days: "365 Tage Arbeit und Erfahrung",
@@ -36,7 +35,7 @@ const copy = {
       ["Wirkung", "Details machen den Unterschied.", "In einer klaren Erfahrung und in der Sorgfalt, mit der wir Schritt für Schritt etwas entwickeln."],
     ],
     next: "Klarere Sicht. Neue Richtung.", ending: "Ein Kapitel endet, ein neues beginnt. Die Zukunft gestalten wir Schritt für Schritt.",
-    action: "Meine Arbeiten entdecken", published: "Veröffentlicht am",
+    published: "Veröffentlicht am",
   },
 };
 
@@ -64,7 +63,6 @@ function YearDrawing() {
 
 export function BetweenYearsStory({ locale, item }: { locale: SupportedLocale; item: HomeUpdate }) {
   const c = copy[locale];
-  const prefix = locale === "en" ? "" : `/${locale}`;
   return (
     <article className={styles.story} aria-labelledby="between-years-title" lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <details className={styles.disclosure} id="between-years">
@@ -94,7 +92,6 @@ export function BetweenYearsStory({ locale, item }: { locale: SupportedLocale; i
           <div className={styles.horizon}>
             <svg viewBox="0 0 800 190" aria-hidden="true" className={styles.horizonLines}><path d="M-20 170 Q220 170 400 100 T820 10M-20 190 Q260 190 420 125 T820 40M-20 140 Q200 140 380 70 T820 -20" /></svg>
             <span className={styles.nextYear}>2027</span><h3>{c.next}</h3><p>{c.ending}</p>
-            <Link href={`${prefix}/projects`} className={styles.action}>{c.action}<span aria-hidden="true">{locale === "ar" ? "←" : "→"}</span></Link>
           </div>
           <p className={styles.date}>{c.published} <time dateTime={item.publishedAt}>{new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(item.publishedAt))}</time></p>
         </div>
