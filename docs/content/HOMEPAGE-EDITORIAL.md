@@ -10,6 +10,13 @@ Community, the project collection, Contact and the official CV downloads.
 FoundationKit keeps its pre-production status. The graphics are not product
 screenshots, inference results, benchmarks or evidence of deployment.
 
+The About portal uses the owner's original transparent `illustrated-wave.png`;
+the main studio portrait and photographs on detail pages remain unchanged.
+Motion uses CSS only: finite entrance effects, progressive scroll-driven accents
+where supported, and project/portal interactions on hover or keyboard focus.
+Reduced-motion preferences and print disable animations. Unsupported browsers
+keep the full content visible without needing an animation library.
+
 ## Publishing an update
 
 Add an owner-approved item to `src/content/homeUpdates.ts`:
