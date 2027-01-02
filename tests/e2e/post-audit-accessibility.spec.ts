@@ -175,11 +175,11 @@ test.describe("Post-Audit Accessibility & UX Acceptance", () => {
 
     await page.goto("/");
     await page.waitForLoadState("networkidle");
-    const homeViewAllDark = await measureContrastRatio('a[class*="viewAllLink"]');
+    const homeViewAllDark = await measureContrastRatio('#selected-work a[class*="textAction"]');
     expect(homeViewAllDark).not.toBeNull();
     expect(homeViewAllDark!).toBeGreaterThanOrEqual(4.5);
 
-    const homeRoleCompanyDark = await measureContrastRatio('span[class*="roleCompany"]');
+    const homeRoleCompanyDark = await measureContrastRatio('[class*="heroMeta"] > span:first-child');
     expect(homeRoleCompanyDark).not.toBeNull();
     expect(homeRoleCompanyDark!).toBeGreaterThanOrEqual(4.5);
 
@@ -263,10 +263,12 @@ test.describe("Post-Audit Accessibility & UX Acceptance", () => {
     await expect(page).toHaveURL(/\/contact#cv-downloads$/);
     await expect(page.locator("#cv-downloads")).toBeVisible();
 
-    // P1-10: Capabilities section links ROBOCAM Controller and Jaib Financial Operations to exact targets
+    // P1-10: Editorial portals lead to the detailed capabilities page and exact AHD journey.
     await page.goto("/");
-    await page.waitForLoadState("networkidle");
-    await expect(page.locator('a[href="/projects/robocam-controller"]').first()).toBeVisible();
+    await page.locator('main a[href="/capabilities"]').first().click();
+    await expect(page).toHaveURL(/\/capabilities$/);
+    await expect(page.locator('main h1')).toBeVisible();
+    await page.goto("/");
     await expect(page.locator('a[href="/experience#ahd-financial-deputy"]').first()).toBeVisible();
 
     // P2-12: Filter continuity across case study navigation (clean canonical project URL + return-to-filter link)
@@ -396,28 +398,31 @@ test.describe("Post-Audit Accessibility & UX Acceptance", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    for (const route of ["/", "/about"]) {
+      const selector = route === "/" ? "main section" : "[data-revealed]";
+      await page.goto(route);
+      await page.waitForLoadState("networkidle");
 
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-    await expect
-      .poll(async () => {
-        return await page.evaluate(() => {
-          const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-revealed]"));
-          return nodes.every((n) => getComputedStyle(n).opacity === "1");
-        });
-      })
-      .toBe(true);
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await expect
+        .poll(async () => {
+          return await page.evaluate((selector) => {
+            const nodes = Array.from(document.querySelectorAll<HTMLElement>(selector));
+            return nodes.length > 0 && nodes.every((n) => getComputedStyle(n).opacity === "1");
+          }, selector);
+        })
+        .toBe(true);
 
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
-    await page.emulateMedia({ media: "print" });
-    const printAllVisible = await page.evaluate(() => {
-      const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-revealed]"));
-      return nodes.length > 0 && nodes.every((n) => getComputedStyle(n).opacity === "1");
-    });
-    expect(printAllVisible).toBe(true);
-    await page.emulateMedia({ media: null });
+      await page.goto(route);
+      await page.waitForLoadState("networkidle");
+      await page.emulateMedia({ media: "print" });
+      const printAllVisible = await page.evaluate((selector) => {
+        const nodes = Array.from(document.querySelectorAll<HTMLElement>(selector));
+        return nodes.length > 0 && nodes.every((n) => getComputedStyle(n).opacity === "1");
+      }, selector);
+      expect(printAllVisible).toBe(true);
+      await page.emulateMedia({ media: null });
+    }
   });
 
   test("P3-06: Localized DE/AR contact labels, MiB CV sizes, and structural CSP header hold cleanly", async ({

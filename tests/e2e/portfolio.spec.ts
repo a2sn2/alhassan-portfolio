@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { homeUpdates } from "../../src/content/homeUpdates";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "fs";
 import path from "path";
@@ -23,31 +24,18 @@ async function switchLanguage(
 }
 
 test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
-  test("TC-01: Homepage loads successfully with verified identity and curated highlights", async ({
-    page,
-  }) => {
-    const response = await page.goto("/");
-    expect(response?.status()).toBe(200);
-
-    // Canonical title
-    await expect(page).toHaveTitle(/ALHassan Baligh ALShami/);
-
-    // Hero h1 and verified name
-    const h1 = page.locator("h1");
-    await expect(h1).toBeVisible();
-    await expect(h1).toContainText("ALHassan");
-    await expect(h1).toContainText("Baligh ALShami");
-
-    // Verified positioning & status
-    await expect(page.locator("text=Available for Engineering Opportunities")).toHaveCount(0);
-    await expect(page.locator("main").locator("text=Sana'a, Yemen")).toBeVisible();
-
-    // Featured Work and Experience snapshots exist on Homepage
-    await expect(page.locator("text=Featured Engineering Work")).toBeVisible();
-    await expect(page.locator("text=Operational & Leadership Highlights")).toBeVisible();
-
-    // Page footer is rendered and accessible
-    await expect(page.locator("footer")).toBeVisible();
+  test("TC-01: Editorial homepage preserves en identity, locale and working discovery sections",async({page})=>{
+    const response=await page.goto("/");expect(response?.status()).toBe(200);
+    await expect(page.locator('html')).toHaveAttribute('lang',"en");
+    await expect(page.locator('html')).toHaveAttribute('dir',"ltr");
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toContainText("ALHassan Baligh ALShami");
+    await expect(page.locator('main')).toContainText("Haddah, Sana'a, Yemen");
+    await expect(page.locator('main')).not.toContainText("Available for Engineering Opportunities");
+    await expect(page.locator('#heading-featured-work')).toHaveText("Work worth a closer look.");
+    await expect(page.locator('#home-explore-title')).toHaveText("Discover the person behind the work.");
+    await expect(page.locator('#selected-work article')).toHaveCount(2);
+    await expect(page.locator('footer')).toContainText('2026');
   });
 
   test("TC-02: Multi-page navigation links navigate to all 6 primary routes", async ({
@@ -458,14 +446,14 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
     // 4. Check / for Core Focus neutral label and presence of 4 canonical focus pillars
     await page.goto("/");
     const homeText = await page.innerText("body");
-    expect(homeText).toContain("CORE FOCUS");
+    expect(homeText).toContain("Turning ideas");
     expect(homeText.toUpperCase()).not.toContain("VERIFIED FOCUS");
     expect(homeText).not.toContain("backend REST microservices");
     expect(homeText).not.toContain("quality benchmarks for production releases");
-    expect(homeText).toContain("Software Systems & Integration");
-    expect(homeText).toContain("Application Engineering");
-    expect(homeText).toContain("Applied AI & Computer Vision");
-    expect(homeText).toContain("Quality Assurance & Review Rigor");
+    expect(homeText).toContain("FoundationKit");
+    expect(homeText).toContain("Platform engineering");
+    expect(homeText).toContain("Computer vision");
+    expect(homeText).toContain("Pre-production");
 
     // 5. Check /contact for canonical email and zero presence of old outlook address
     await page.goto("/contact");
@@ -552,35 +540,18 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
   // ARABIC PORTFOLIO PARITY & RTL USER EXPERIENCE TESTS
   // ============================================================
 
-  test("TC-14: Arabic Homepage (/ar) loads with verified Arabic identity, RTL root, and focus pillars", async ({
-    page,
-  }) => {
-    const response = await page.goto("/ar");
-    expect(response?.status()).toBe(200);
-
-    // Document lang and dir
-    await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-    await expect(page.locator("html")).toHaveAttribute("lang", "ar");
-
-    // Canonical title in Arabic
-    await expect(page).toHaveTitle(/الحسن بليغ الشامي/);
-
-    // Hero h1 and verified name
-    const h1 = page.locator("h1");
-    await expect(h1).toBeVisible();
-    await expect(h1).toContainText("الحسن");
-    await expect(h1).toContainText("بليغ الشامي");
-
-    // Availability and location
-    await expect(page.locator("text=متاح للفرص الهندسية والتقنية")).toHaveCount(0);
-    await expect(page.locator("main").locator("text=حدة – صنعاء – اليمن")).toBeVisible();
-
-    // Featured Work and Experience snapshots exist on Arabic Homepage
-    await expect(page.locator("text=أعمال هندسية مختارة")).toBeVisible();
-    await expect(page.locator("text=أبرز المحطات التشغيلية والقيادية")).toBeVisible();
-
-    // Arabic page footer is rendered and accessible
-    await expect(page.locator("footer")).toBeVisible();
+  test("TC-14: Editorial homepage preserves ar identity, locale and working discovery sections",async({page})=>{
+    const response=await page.goto("/ar");expect(response?.status()).toBe(200);
+    await expect(page.locator('html')).toHaveAttribute('lang',"ar");
+    await expect(page.locator('html')).toHaveAttribute('dir',"rtl");
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toContainText("الحسن بليغ الشامي");
+    await expect(page.locator('main')).toContainText("حدة – صنعاء – اليمن");
+    await expect(page.locator('main')).not.toContainText("متاح للفرص الهندسية والتقنية");
+    await expect(page.locator('#heading-featured-work')).toHaveText("أعمال تستحق أن تُستكشف.");
+    await expect(page.locator('#home-explore-title')).toHaveText("اكتشف ما وراء العمل.");
+    await expect(page.locator('#selected-work article')).toHaveCount(2);
+    await expect(page.locator('footer')).toContainText('2026');
   });
 
   test("TC-15: Bidirectional language switcher preserves exact route", async ({
@@ -919,39 +890,24 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
     const metaDesc = await page.locator('meta[name="description"]').getAttribute("content");
     expect(metaDesc).not.toContain("النطاق الهندسي المعتمد والبنية المعمارية والنتائج");
 
-    // 4. Arabic Home certifications wording check
-    await page.goto("/ar");
-    await expect(page.locator("text=26 شهادة ودورة")).toBeVisible();
+    // 4. Credentials remain on the dedicated capabilities page.
+    await page.goto("/ar/capabilities");
+    await expect(page.locator("#heading-certs")).toContainText("26");
     await expect(page.locator("text=26 شهادة تخصصية معتمدة")).toHaveCount(0);
   });
 
-  test("TC-25: German Homepage (/de) loads with verified German identity, LTR root, and focus pillars", async ({
-    page,
-  }) => {
-    const response = await page.goto("/de");
-    expect(response?.status()).toBe(200);
-
-    // Root html attributes
-    await expect(page.locator("html")).toHaveAttribute("lang", "de");
-    await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
-
-    // Hero identity and verified German role
-    const h1 = page.locator("h1");
-    await expect(h1).toBeVisible();
-    await expect(h1).toContainText("ALHassan");
-    await expect(h1).toContainText("Baligh ALShami");
-
-    // German role & location
-    await expect(page.locator("text=Softwareentwickler").first()).toBeVisible();
-    await expect(page.locator("text=Haddah, Sanaa, Jemen").first()).toBeVisible();
-    await expect(page.locator("text=Verfügbar für Software- & Engineering-Projekte")).toHaveCount(0);
-
-    // Featured Work and Experience snapshots exist on German Homepage
-    await expect(page.locator("text=Ausgewählte Ingenieurarbeiten")).toBeVisible();
-    await expect(page.locator("text=Operative & leitende Meilensteine")).toBeVisible();
-
-    // German page footer is rendered and accessible
-    await expect(page.locator("footer")).toBeVisible();
+  test("TC-25: Editorial homepage preserves de identity, locale and working discovery sections",async({page})=>{
+    const response=await page.goto("/de");expect(response?.status()).toBe(200);
+    await expect(page.locator('html')).toHaveAttribute('lang',"de");
+    await expect(page.locator('html')).toHaveAttribute('dir',"ltr");
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toContainText("ALHassan Baligh ALShami");
+    await expect(page.locator('main')).toContainText("Haddah, Sanaa, Jemen");
+    await expect(page.locator('main')).not.toContainText("Verfügbar für Software- & Engineering-Projekte");
+    await expect(page.locator('#heading-featured-work')).toHaveText("Arbeiten, die einen Blick lohnen.");
+    await expect(page.locator('#home-explore-title')).toHaveText("Den Menschen hinter der Arbeit entdecken.");
+    await expect(page.locator('#selected-work article')).toHaveCount(2);
+    await expect(page.locator('footer')).toContainText('2026');
   });
 
   test("TC-26: Trilingual language switcher navigates between EN, AR, and DE with full preservation", async ({
@@ -1133,38 +1089,16 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
     }
   });
 
-  test("TC-32: German Hero and Focus Rail localization", async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/de");
-
-    // English CTAs must not appear
-    expect(await page.locator("text=Explore Selected Work").count()).toBe(0);
-    expect(await page.locator("text=Read Profile & Principles").count()).toBe(0);
-    expect(await page.locator("text=opens the Portfolio Navigator from anywhere").count()).toBe(0);
-
-    // German CTAs and routes
-    const primaryCta = page.locator('a[href="/de/projects"]:has-text("Ausgewählte Arbeiten erkunden")');
-    await expect(primaryCta).toBeVisible();
-
-    const secondaryCta = page.locator('a[href="/de/about"]:has-text("Profil & Prinzipien lesen")');
-    await expect(secondaryCta).toBeVisible();
-
-    // Redundant Hero command hint is removed; Command Palette remains in Header
-    expect(await page.locator("text=öffnet den Portfolio-Navigator von überall").count()).toBe(0);
-
-    // Section aria-label
-    const heroSection = page.locator('section[aria-label="Einleitung"]');
-    await expect(heroSection).toBeVisible();
-
-    // Mobile Focus Rail: no English "Software Systems", German titles visible
-    await page.setViewportSize({ width: 390, height: 844 });
-    expect(await page.locator("text=Software Systems").count()).toBe(0);
-    expect(await page.locator("text=Quality Engineering").count()).toBe(0);
-
-    await expect(page.locator("text=Softwaresysteme & Integration").first()).toBeVisible();
-    await expect(page.locator("text=Anwendungsentwicklung").first()).toBeVisible();
-    await expect(page.locator("text=Angewandte KI & Computer Vision").first()).toBeVisible();
-    await expect(page.locator("text=Qualitätssicherung & Prüfstandards").first()).toBeVisible();
+  test("TC-32: German editorial hero and mobile discovery stay localized",async({page})=>{
+    await page.goto('/de');const hero=page.locator('section[aria-label="Einleitung"]');
+    await expect(hero).toContainText('Aus Ideen werden');
+    await expect(hero).toContainText('funktionierende Systeme.');
+    await expect(hero.getByRole('link', { name: 'Arbeiten entdecken' })).toHaveAttribute('href', '#selected-work');
+    await expect(hero.locator('a[href="/de/about"]')).toContainText('Mich kennenlernen');
+    await expect(hero).not.toContainText('Explore my work');
+    await page.setViewportSize({width:390,height:844});
+    await expect(page.locator('#home-explore-title')).toContainText('Den Menschen hinter der Arbeit entdecken.');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false);
   });
 
   test("TC-33: German About page language presentation & CV fidelity", async ({ page }) => {
@@ -1591,96 +1525,18 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
     }
   });
 
-  test("TC-48: Homepage Proof section renders verified proof entries and zero placeholder copy", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-
-    const locales = [
-      {
-        route: "/",
-        heading: "Deterministic Engineering Evidence",
-        projectMetric: "13 Verified Project Sources",
-        certMetric: "22 Verified Certificates",
-        count: 4,
-        expectedTargets: [
-          "/projects",
-          "/capabilities",
-          "/contact#cv-downloads",
-          "/contact",
-        ],
-      },
-      {
-        route: "/ar",
-        heading: "التوثيق والإثباتات الهندسية",
-        projectMetric: "13 مصدر مشروع موثّق",
-        certMetric: "22 شهادة معتمدة",
-        count: 4,
-        expectedTargets: [
-          "/ar/projects",
-          "/ar/capabilities",
-          "/ar/contact#cv-downloads",
-          "/ar/contact",
-        ],
-      },
-      {
-        route: "/de",
-        heading: "Deterministische Ingenieurnachweise",
-        projectMetric: "13 verifizierte Projektquellen",
-        certMetric: "22 verifizierte Zertifikate",
-        count: 4,
-        expectedTargets: [
-          "/de/projects",
-          "/de/capabilities",
-          "/de/contact#cv-downloads",
-          "/de/contact",
-        ],
-      },
-    ];
-
-    for (const loc of locales) {
-      await page.goto(loc.route);
-      await page.waitForLoadState("networkidle");
-
-      const proofSection = page.locator("#proof");
-      await expect(proofSection).toBeVisible();
-
-      // Ensure no placeholder box or notice appears
-      await expect(proofSection.locator('[class*="placeholderBox"]')).toHaveCount(0);
-      await expect(proofSection.locator("text=Placeholder")).toHaveCount(0);
-
-      // Verify exact proof metrics
-      await expect(proofSection.locator(`text=${loc.projectMetric}`).first()).toBeVisible();
-      await expect(proofSection.locator(`text=${loc.certMetric}`).first()).toBeVisible();
-
-      // Ensure no overclaim of 14 projects
-      const proofText = await proofSection.textContent();
-      expect(proofText).not.toContain("14 of 16");
-      expect(proofText).not.toContain("14 / 16");
-      expect(proofText).not.toContain("14 von 16");
-      expect(proofText).not.toContain("14 من أصل 16");
-
-      // Verify proof cards count and action links (zero duplicate locale prefixes)
-      const cards = proofSection.locator('article[class*="proofCard"]');
-      await expect(cards).toHaveCount(loc.count);
-
-      const actionLinks = proofSection.locator('a[class*="proofLink"]');
-      await expect(actionLinks).toHaveCount(loc.expectedTargets.length);
-
-      for (let i = 0; i < loc.expectedTargets.length; i++) {
-        const expectedHref = loc.expectedTargets[i];
-        const href = await actionLinks.nth(i).getAttribute("href");
-        expect(href).toBe(expectedHref);
-
-        // Verify destination returns HTTP 200
-        const targetRes = await page.request.get(expectedHref);
-        expect(targetRes.status()).toBe(200);
-      }
-
-      // Regression guard: verify rendered page contains zero duplicate locale prefixes
-      const pageHtml = await page.content();
-      expect(pageHtml).not.toContain("/ar/ar/");
-      expect(pageHtml).not.toContain("/de/de/");
+  test("TC-48: Homepage offers real discovery destinations and only owner-published updates",async({page})=>{
+    for(const prefix of ['', '/ar','/de']){
+      await page.goto(prefix||'/');
+      const explore=page.locator('section[aria-labelledby="home-explore-title"]');
+      await expect(explore.locator('[class*="portalGrid"] > *')).toHaveCount(4);
+      for(const href of [prefix+'/about',prefix+'/experience#ahd-financial-deputy',prefix+'/capabilities',prefix+'/capabilities#heading-memberships'])
+        await expect(explore.locator('a[href="'+href+'"]').first()).toBeVisible();
+      const published=homeUpdates.filter(u=>u.published);
+      if(!published.length)await expect(page.locator('#latest-updates')).toHaveCount(0);
+      else await expect(page.locator('#latest-updates article')).toHaveCount(Math.min(3,published.length));
+      await expect(page.locator('#selected-work figure figcaption')).toHaveCount(2);
+      await expect(page.locator('main')).not.toContainText('Lorem ipsum');
     }
   });
 
@@ -1830,39 +1686,15 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
     }
   });
 
-  test("TC-53: Homepage verified project metric matches exact verified count (13) across EN, AR, DE", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-
-    // 1. EN Homepage
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
-    const enProof = page.locator("#proof");
-    await expect(enProof).toBeVisible();
-    await expect(enProof).toContainText("13 Verified Project Sources");
-    await expect(enProof).toContainText(
-      "Verified source repositories and curated code archives covering 13 canonical engineering projects."
-    );
-    await expect(enProof).not.toContainText("14 of 16");
-    await expect(enProof).not.toContainText("conflict");
-    await expect(enProof).not.toContainText("missing");
-
-    // 2. AR Homepage
-    await page.goto("/ar");
-    await page.waitForLoadState("networkidle");
-    const arProof = page.locator("#proof");
-    await expect(arProof).toBeVisible();
-    await expect(arProof).toContainText("13 مصدر مشروع موثّق");
-    await expect(arProof).not.toContainText("14 من 16");
-
-    // 3. DE Homepage
-    await page.goto("/de");
-    await page.waitForLoadState("networkidle");
-    const deProof = page.locator("#proof");
-    await expect(deProof).toBeVisible();
-    await expect(deProof).toContainText("13 verifizierte Projektquellen");
-    await expect(deProof).not.toContainText("14 von 16");
+  test("TC-53: Homepage collection count is 17 while only two selected projects are previewed",async({page})=>{
+    for(const prefix of ['', '/ar','/de']){
+      await page.goto(prefix||'/');const work=page.locator('#selected-work');
+      await expect(work.locator('article')).toHaveCount(2);
+      const collection=work.locator('a[href="'+prefix+'/projects"]');
+      await expect(collection).toBeVisible();await expect(collection).toContainText('17');
+      await expect(work.locator('a[href="'+prefix+'/projects/foundationkit-dotnet"]').first()).toBeVisible();
+      await expect(work.locator('a[href="'+prefix+'/projects/real-time-object-detection"]').first()).toBeVisible();
+    }
   });
 
   test("TC-54: Credential source CTAs: MATLAB verified, SPHERE verified, CYBERAI missing (no CTA)", async ({
@@ -1948,12 +1780,8 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
     }
   });
 
-  test("TC-57: Home page renders unified Jaib progression feature instead of independent cards across EN, AR, DE", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-
-    const homeRoutes = [
+  test("TC-57: Homepage journey portal opens the unified AHD career progression",async({page})=>{
+    await page.setViewportSize({width:1440,height:900});const homeRoutes = [
       {
         url: "/",
         progressionTitle: "Career Progression",
@@ -1995,33 +1823,15 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
       },
     ];
 
-    for (const route of homeRoutes) {
+
+    for(const route of homeRoutes){
       await page.goto(route.url);
-      await page.waitForLoadState("networkidle");
-
-      // Verify exactly 3 experience cards exist in the snapshot section
-      const expSection = page.locator('section[aria-labelledby="heading-experience-snapshot"]');
-      await expect(expSection).toBeVisible();
-
-      // The 3 cards: Asaas AI, Jaib Progression Feature, and Water & Sanitation
-      const cards = expSection.locator("[class*='experienceCards'] > *");
-      await expect(cards).toHaveCount(3);
-
-      // Verify the unified Jaib progression card exists
-      const progressionCard = expSection.locator("[class*='progressionHighlightCard']");
-      await expect(progressionCard).toBeVisible();
-      await expect(progressionCard).toContainText(route.company);
-      await expect(progressionCard).toContainText(route.progressionTitle);
-
-      // Verify all 4 roles are contained inside this single progression component
-      for (const roleTitle of route.roles) {
-        await expect(progressionCard).toContainText(roleTitle);
-      }
-
-      // Verify CTA link
-      const ctaLink = progressionCard.locator(`a[href="${route.ctaHref}"]`);
-      await expect(ctaLink).toBeVisible();
-      await expect(ctaLink).toContainText(route.ctaText);
+      const link=page.locator('main a[href="'+route.ctaHref+'"]');
+      await expect(link).toBeVisible();await link.click();
+      await page.waitForURL('**'+route.ctaHref);
+      const timeline=page.getByRole('tablist');await expect(timeline).toBeVisible();
+      for(const role of route.roles)await expect(timeline).toContainText(role);
+      await expect(page.getByRole('tabpanel')).toBeVisible();
     }
   });
 
@@ -2586,104 +2396,18 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
       expect(deBody).toContain("Offizielle Referenzen anfordern");
     });
 
-    test("TC-STAGE2-02: Homepage Capabilities preview bespoke structure and direct detail navigation", async ({
-      page,
-    }) => {
-      // 1. English Homepage (/)
-      await page.goto("/");
-      const enPreview = page.locator('section[aria-labelledby="heading-capabilities-preview"]');
-      await expect(enPreview).toBeVisible();
-      await expect(enPreview.locator("h2#heading-capabilities-preview")).toContainText(
-        "Technical Competencies & Capabilities"
-      );
-
-      // Verify 5 domain cards exist with direct detail links
-      const expectedEnAnchors = [
-        "/capabilities#skills-programming",
-        "/capabilities#skills-data",
-        "/capabilities#skills-systems",
-        "/capabilities#skills-automation",
-        "/capabilities#skills-qa",
-      ];
-
-      for (const anchor of expectedEnAnchors) {
-        const link = enPreview.locator(`a[href="${anchor}"]`);
-        await expect(link).toBeVisible();
-        const box = await link.boundingBox();
-        expect(box).not.toBeNull();
-        expect(box!.height).toBeGreaterThanOrEqual(40);
-      }
-
-      // Verify secondary credentials bar direct links and hit area
-      const certsLink = enPreview.locator('a[href="/capabilities#heading-certs"]');
-      await expect(certsLink).toBeVisible();
-      const certsBox = await certsLink.boundingBox();
-      expect(certsBox).not.toBeNull();
-      expect(certsBox!.height).toBeGreaterThanOrEqual(40);
-
-      const membersLink = enPreview.locator('a[href="/capabilities#heading-memberships"]');
-      await expect(membersLink).toBeVisible();
-      const membersBox = await membersLink.boundingBox();
-      expect(membersBox).not.toBeNull();
-      expect(membersBox!.height).toBeGreaterThanOrEqual(40);
-
-      // Test clicking direct domain link navigates to /capabilities#skills-programming
-      await enPreview.locator('a[href="/capabilities#skills-programming"]').click();
-      await page.waitForURL("**/capabilities#skills-programming");
-      const targetCard = page.locator("#skills-programming");
-      await expect(targetCard).toBeVisible();
-
-      // Verify scroll margin on target card prevents sticky header overlap
-      const scrollMarginTop = await targetCard.evaluate(
-        (el) => window.getComputedStyle(el).scrollMarginTop
-      );
-      expect(scrollMarginTop).not.toBe("0px");
-      expect(scrollMarginTop).not.toBe("auto");
-
-      // 2. Arabic Homepage (/ar)
-      await page.goto("/ar");
-      const arPreview = page.locator('section[aria-labelledby="heading-capabilities-preview"]');
-      await expect(arPreview).toBeVisible();
-      await expect(arPreview.locator("h2#heading-capabilities-preview")).toContainText(
-        "القدرات التقنية ومصفوفة الكفاءات"
-      );
-
-      const expectedArAnchors = [
-        "/ar/capabilities#skills-programming",
-        "/ar/capabilities#skills-data",
-        "/ar/capabilities#skills-systems",
-        "/ar/capabilities#skills-automation",
-        "/ar/capabilities#skills-qa",
-      ];
-      for (const anchor of expectedArAnchors) {
-        const link = arPreview.locator(`a[href="${anchor}"]`);
-        await expect(link).toBeVisible();
-      }
-      await expect(arPreview.locator('a[href="/ar/capabilities#heading-certs"]')).toBeVisible();
-      await expect(arPreview.locator('a[href="/ar/capabilities#heading-memberships"]')).toBeVisible();
-
-      // 3. German Homepage (/de)
-      await page.goto("/de");
-      const dePreview = page.locator('section[aria-labelledby="heading-capabilities-preview"]');
-      await expect(dePreview).toBeVisible();
-      await expect(dePreview.locator("h2#heading-capabilities-preview")).toContainText(
-        "Technische Kompetenzen & Fähigkeiten"
-      );
-
-      const expectedDeAnchors = [
-        "/de/capabilities#skills-programming",
-        "/de/capabilities#skills-data",
-        "/de/capabilities#skills-systems",
-        "/de/capabilities#skills-automation",
-        "/de/capabilities#skills-qa",
-      ];
-      for (const anchor of expectedDeAnchors) {
-        const link = dePreview.locator(`a[href="${anchor}"]`);
-        await expect(link).toBeVisible();
-      }
-      await expect(dePreview.locator('a[href="/de/capabilities#heading-certs"]')).toBeVisible();
-      await expect(dePreview.locator('a[href="/de/capabilities#heading-memberships"]')).toBeVisible();
-    });
+    test("TC-STAGE2-02: Editorial capabilities and community portals retain accessible detail navigation",async({page})=>{
+    for(const prefix of ['', '/ar','/de']){
+      await page.goto(prefix||'/');const explore=page.locator('section[aria-labelledby="home-explore-title"]');
+      const knowledge=explore.locator('a[href="'+prefix+'/capabilities"]');
+      await expect(knowledge).toBeVisible();const box=await knowledge.boundingBox();expect(box!.height).toBeGreaterThanOrEqual(44);
+      const community=explore.locator('a[href="'+prefix+'/capabilities#heading-memberships"][class*="portalCta"]');
+      await expect(community).toBeVisible();expect((await community.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      await knowledge.click();await page.waitForURL('**'+prefix+'/capabilities');
+      await expect(page.locator('#skills-programming')).toBeVisible();
+      expect(await page.locator('#skills-programming').evaluate(e=>getComputedStyle(e).scrollMarginTop)).not.toBe('0px');
+    }
+  });
   });
 });
 
