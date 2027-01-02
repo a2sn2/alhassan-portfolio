@@ -5,6 +5,7 @@ export interface HomeUpdate {
   id: string;
   published: boolean;
   pinned?: boolean;
+  kind?: "between-years";
   publishedAt: `${number}-${number}-${number}`;
   title: Record<SupportedLocale, string>;
   summary: Record<SupportedLocale, string>;
@@ -12,9 +13,25 @@ export interface HomeUpdate {
   href?: Record<SupportedLocale, string>;
 }
 
-// Intentionally empty until the owner supplies an event, photo or announcement.
-// The entire updates section is hidden while this list has no published items.
-export const homeUpdates: HomeUpdate[] = [];
+// The owner approved this editorial story based on their supplied year-end film.
+// This is its site publication date, not a claim about an event's occurrence date.
+export const homeUpdates: HomeUpdate[] = [{
+  id: "between-years-2026-2027",
+  kind: "between-years",
+  published: true,
+  pinned: true,
+  publishedAt: "2027-01-02",
+  title: {
+    ar: "عامٌ مضى… وأفقٌ يتّسع",
+    en: "A year behind. A wider horizon ahead.",
+    de: "Ein Jahr liegt hinter uns. Der Horizont wird weiter.",
+  },
+  summary: {
+    ar: "أفكار تحولت إلى حلول، وتفاصيل صنعت التجربة. بين 2026 و2027، تستمر الرحلة.",
+    en: "Ideas became solutions. Details shaped the experience. Between 2026 and 2027, the journey continues.",
+    de: "Aus Ideen wurden Lösungen. Details prägten die Erfahrung. Zwischen 2026 und 2027 geht der Weg weiter.",
+  },
+}];
 
 export function getPublishedHomeUpdates() {
   return homeUpdates

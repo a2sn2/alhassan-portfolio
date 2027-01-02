@@ -19,6 +19,16 @@ keep the full content visible without needing an animation library.
 
 ## Publishing an update
 
+The owner-approved **Between two years** story is published as a pinned update
+dated 2 January 2027 (its site publication date). It adapts the supplied year-end
+film into a native HTML disclosure, not a video player. Its 365 decorative dots
+represent calendar days in 2026, not completed tasks or verified activity counts.
+Opening the story morphs the calendar into paths toward 2027 and reveals the
+Ideas / Solutions / Impact chapters plus a link to the project collection.
+Copy is localized in `BetweenYearsStory.tsx`; CSS handles the visual effects.
+Native keyboard behavior, no-JavaScript access, reduced motion and print
+fallbacks are preserved. The original film is not embedded or uploaded to the site.
+
 Add an owner-approved item to `src/content/homeUpdates.ts`:
 
 - A unique `id` and the real `publishedAt` date in `YYYY-MM-DD` format.

@@ -11,6 +11,7 @@ import { projectItemsDe } from "@/content/de/projects";
 import { getProfileMedia, type SupportedLocale } from "@/content/profileMedia";
 import { homeCopy } from "@/content/home";
 import { getPublishedHomeUpdates } from "@/content/homeUpdates";
+import { BetweenYearsStory } from "./BetweenYearsStory";
 import styles from "./EditorialHome.module.css";
 
 const identities = { en: identityContent, ar: identityContentAr, de: identityContentDe };
@@ -102,7 +103,7 @@ export function EditorialHome({ locale }: { locale: SupportedLocale }) {
           <Container>
             <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>{c.updatesKicker}</p><h2 id="home-updates-title">{c.updatesTitle}</h2></div></div>
             <div className={styles.updatesGrid}>
-              {updates.map((item) => (
+              {updates.map((item) => item.kind === "between-years" ? <BetweenYearsStory key={item.id} locale={locale} item={item} /> : (
                 <article key={item.id} className={styles.update}>
                   {item.image && <Image src={item.image.src} width={item.image.width} height={item.image.height} alt={item.image.alt[locale]} sizes="(max-width: 760px) 90vw, 380px" className={styles.updateImage} />}
                   <div className={styles.updateMeta}><time dateTime={item.publishedAt}>{new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(item.publishedAt))}</time>{item.pinned && <span>{c.pinned}</span>}</div>
