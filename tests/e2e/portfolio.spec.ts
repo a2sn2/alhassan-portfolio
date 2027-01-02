@@ -1535,6 +1535,26 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
       const published=homeUpdates.filter(u=>u.published);
       if(!published.length)await expect(page.locator('#latest-updates')).toHaveCount(0);
       else await expect(page.locator('#latest-updates article')).toHaveCount(Math.min(3,published.length));
+      if (published.some(item => item.kind === 'between-years')) {
+        const story = page.locator('#between-years');
+        const toggle = story.locator('summary');
+        await expect(story).not.toHaveAttribute('open');
+        await expect(story.locator('svg circle')).toHaveCount(365);
+        await toggle.focus();
+        await page.keyboard.press('Enter');
+        await expect(story).toHaveAttribute('open', '');
+        await expect(story.locator('a[href="'+prefix+'/projects"]')).toBeVisible();
+        await expect(story.locator('section')).toHaveCount(3);
+        await expect(story.locator('time')).toHaveAttribute('datetime', '2027-01-02');
+        const storyAccessibility = await new AxeBuilder({ page }).include('#between-years').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+        expect(storyAccessibility.violations).toEqual([]);
+        await page.setViewportSize({width: 320, height: 740});
+        expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+        await toggle.focus();
+        await page.keyboard.press('Space');
+        await expect(story).not.toHaveAttribute('open');
+        await page.setViewportSize({width: 1440, height: 900});
+      }
       await expect(page.locator('#selected-work figure figcaption')).toHaveCount(2);
       await expect(page.locator('main')).not.toContainText('Lorem ipsum');
     }
