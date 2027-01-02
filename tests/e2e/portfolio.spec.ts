@@ -1543,9 +1543,9 @@ test.describe("Multi-Page Portfolio Architecture & User Experience", () => {
         await toggle.focus();
         await page.keyboard.press('Enter');
         await expect(story).toHaveAttribute('open', '');
-        await expect(story.locator('a[href="'+prefix+'/projects"]')).toBeVisible();
+        await expect(story.locator('a')).toHaveCount(0);
         await expect(story.locator('section')).toHaveCount(3);
-        await expect(story.locator('time')).toHaveAttribute('datetime', '2027-01-02');
+        await expect(story.locator('time')).toHaveAttribute('datetime', '2026-12-31');
         const storyAccessibility = await new AxeBuilder({ page }).include('#between-years').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
         expect(storyAccessibility.violations).toEqual([]);
         await page.setViewportSize({width: 320, height: 740});

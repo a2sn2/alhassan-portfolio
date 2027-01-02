@@ -14,13 +14,13 @@ export interface HomeUpdate {
 }
 
 // The owner approved this editorial story based on their supplied year-end film.
-// This is its site publication date, not a claim about an event's occurrence date.
+// Owner-selected editorial publication date. Keep published until the owner updates it.
 export const homeUpdates: HomeUpdate[] = [{
   id: "between-years-2026-2027",
   kind: "between-years",
   published: true,
   pinned: true,
-  publishedAt: "2027-01-02",
+  publishedAt: "2026-12-31",
   title: {
     ar: "عامٌ مضى… وأفقٌ يتّسع",
     en: "A year behind. A wider horizon ahead.",
